@@ -81,6 +81,26 @@ kbd{direction:ltr;unicode-bidi:isolate;font:13.5px Consolas,monospace;background
 
 .donebtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
 .prompt{background:#f7f9f8;border:1px dashed #b9c7bf;border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-wrap}
+/* live dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:linear-gradient(135deg,#e8f5ec,#fff);border:1px solid #b9dfc6;border-radius:14px;padding:10px 14px}
+.kpi b{display:block;font-size:30px;line-height:1.15;color:var(--g2)}
+.kpi span{font-size:14px;color:var(--sub)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.chartbox{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 10px}
+.chartbox figcaption{font-weight:700;font-size:15px;margin-bottom:4px}
+.chartbox svg{width:100%;height:auto;display:block}
+/* formula puzzle */
+.pzwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+table.sheet{width:auto;min-width:260px;font-size:15px}
+table.sheet th{background:#e9eef1;color:#333;font-weight:600;text-align:center;min-width:34px}
+table.sheet td{text-align:center;min-width:70px}
+.pzask{font-weight:700;font-size:18px;margin:6px 0 10px}
+#pzStreak{font-weight:800;color:#c2410c}
+/* certificate */
+input.name{font:inherit;padding:8px 12px;border:2px solid var(--border);border-radius:10px;min-width:200px}
+#certCanvas{width:100%;max-width:720px;height:auto;border:1px solid var(--border);border-radius:12px;display:block;margin-top:10px}
+@media (max-width:760px){.pzwrap{grid-template-columns:1fr}}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#15171a;color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;max-width:90vw;z-index:9;box-shadow:0 6px 24px #0003}
 footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
 @media (max-width:760px){.game{grid-template-columns:1fr}.panel{padding:16px}}
@@ -115,7 +135,7 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
       <div id="badges" aria-label="أوسمتك"></div>
       <div class="bar" style="grid-column:1/-1" role="progressbar" aria-label="تقدّم المهمة" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="bar"><i></i></div>
     </div>
-    <p class="sub" style="margin:8px 0 0">🥉 بعد 3 مستويات · 🥈 بعد 5 · 🥇 بعد 7 · 🏆 لمن يجيب عن 7 أسئلة أو أكثر في تحدّي المخططات. تقدّمك محفوظ في هذا المتصفح فقط.</p>
+    <p class="sub" style="margin:8px 0 0">🥉 بعد 3 مستويات · 🥈 بعد 5 · 🥇 بعد 7 · 🏆 لمن يجيب عن 7 أسئلة أو أكثر في تحدّي المخططات · 🧩 لمن يحلّ 7 ألغاز صيغ أو أكثر. تقدّمك محفوظ في هذا المتصفح فقط.</p>
   </section>
 
   <!-- ================================================================ 1 -->
@@ -156,6 +176,18 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
     </div>
     <div class="tip"><strong>كيف تنقلها إلى Excel؟</strong> افتح <strong>ملف البداية</strong>، اذهب إلى ورقة <code class="k">Data</code>، انقر الخلية <code class="k">A2</code> ثم اضغط <kbd>Ctrl</kbd>+<kbd>V</kbd>. البيانات التجريبية الموجودة هناك ستُستبدل ببياناتك.</div>
     <div class="row"><button type="button" class="btn donebtn" data-done="1" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <section class="panel" id="liveDash" aria-labelledby="dTitle">
+    <h2 id="dTitle">📊 لوحة قيادتك الحيّة</h2>
+    <p class="sub">هذه معاينة ترسمها الصفحة من جولاتك، بنفس الصيغ التي ستكتبها. <strong>تحدّيك:</strong> اصنع مثلها، أو أجمل منها، في Excel في المستويين 5 و6.</p>
+    <p class="sub" id="dashEmpty">العب جولة واحدة على الأقل لتظهر لوحتك هنا.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts" id="charts">
+      <figure class="chartbox"><figcaption>📈 نقاطي في كل جولة</figcaption><div id="chartLine"></div></figure>
+      <figure class="chartbox"><figcaption>📊 متوسط النقاط في كل مستوى</figcaption><div id="chartBars"></div></figure>
+      <figure class="chartbox"><figcaption>🥧 صحيح مقابل خطأ</figcaption><div id="chartDonut"></div></figure>
+    </div>
   </section>
 
   <!-- ================================================================ 2 -->
@@ -260,12 +292,36 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
     <div class="row"><button type="button" class="btn donebtn" data-done="7" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
   </section>
 
+  <section class="panel" id="cert" aria-labelledby="cTitle">
+    <h2 id="cTitle">🎓 شهادة خبير لوحات القيادة</h2>
+    <p class="sub">بعد إنهاء المستويات السبعة اكتب اسمك الأول، واصنع شهادة فيها نتائجك وأوسمتك، واحفظها على حاسوبك.</p>
+    <div class="row"><input class="name" id="certName" type="text" maxlength="20" dir="auto" placeholder="اسمك الأول" aria-label="اسمك الأول" autocomplete="off"><button type="button" class="btn primary" id="certBtn">🎨 اصنع شهادتي</button></div>
+    <p class="sub" id="certMsg" role="status"></p>
+    <canvas id="certCanvas" width="1200" height="850" hidden aria-label="شهادتك"></canvas>
+  </section>
+
   <!-- ================================================================ bonus: quiz game -->
   <section class="panel" id="quiz" aria-labelledby="qTitle">
     <h2 id="qTitle">🏆 تحدّي المخططات (لعبة)</h2>
     <p class="sub">اختر المخطط المناسب لكل سؤال. 7 إجابات صحيحة أو أكثر تمنحك وسام 🏆.</p>
     <div id="quizList"></div>
     <div class="row"><strong id="quizScore">النتيجة: 0 من 8</strong><button type="button" class="btn small" id="quizReset">🔄 العب مرة أخرى</button></div>
+  </section>
+
+  <section class="panel" id="puzzle" aria-labelledby="pzTitle">
+    <h2 id="pzTitle">🧩 لغز الصيغ (لعبة)</h2>
+    <p class="sub">انظر إلى الورقة الصغيرة واحسب نتيجة الصيغة في رأسك، كما يفعل برنامج Excel تمامًا. في اللعبة ثمانية أسئلة، وكل إجابة صحيحة متتالية تزيد سلسلتك 🔥. سبع إجابات صحيحة أو أكثر تمنحك وسام 🧩.</p>
+    <div class="pzwrap">
+      <div class="tw"><table class="sheet" id="pzSheet" dir="ltr" aria-label="ورقة اللغز"></table></div>
+      <div>
+        <div class="sub" id="pzProgress"></div>
+        <div class="pzask" id="pzAsk"></div>
+        <div class="opts" id="pzOpts"></div>
+        <div class="why" id="pzWhy" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn small" id="pzNext" hidden>التالي ←</button><strong id="pzScore"></strong><span id="pzStreak"></span></div>
+      </div>
+    </div>
+    <div class="row"><button type="button" class="btn primary" id="pzStart">▶️ ابدأ لغزًا جديدًا</button></div>
   </section>
 
   <!-- ================================================================ bonus: AI -->
@@ -352,13 +408,14 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
   const MAX_ROUNDS = 40;   // the workbook formulas read rows 2 to 41
   let done = new Set(store.get('excelMissionDone', []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 7));
   let quizBest = Math.max(0, Math.min(8, Number(store.get('excelQuizBest', 0)) || 0));
+  let puzzleBest = Math.max(0, Math.min(8, Number(store.get('excelPuzzleBest', 0)) || 0));
   function paintProgress() {
     const n = done.size;
     $('doneCount').textContent = n;
-    $('xp').textContent = n * 100 + quizBest * 10;
+    $('xp').textContent = n * 100 + quizBest * 10 + puzzleBest * 10;
     $('bar').querySelector('i').style.width = (n / 7 * 100) + '%';
     $('bar').setAttribute('aria-valuenow', n);
-    $('badges').textContent = (n >= 3 ? '🥉' : '') + (n >= 5 ? '🥈' : '') + (n >= 7 ? '🥇' : '') + (quizBest >= 7 ? '🏆' : '');
+    $('badges').textContent = (n >= 3 ? '🥉' : '') + (n >= 5 ? '🥈' : '') + (n >= 7 ? '🥇' : '') + (quizBest >= 7 ? '🏆' : '') + (puzzleBest >= 7 ? '🧩' : '');
     for (const b of document.querySelectorAll('.donebtn')) {
       const lv = Number(b.dataset.done);
       b.setAttribute('aria-pressed', done.has(lv) ? 'true' : 'false');
@@ -423,6 +480,7 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
     $('roundCount').textContent = rounds.length;
     $('roundInfo').textContent = rounds.length >= MAX_ROUNDS ? 'وصلت إلى ' + MAX_ROUNDS + ' جولة: هذا يكفي لـ Excel!' : 'الجولة رقم ' + (rounds.length + 1);
     $('startBtn').disabled = !!playing || rounds.length >= MAX_ROUNDS;
+    paintDash();
   }
   function pickLevel(lv) {
     if (playing) return;
@@ -555,6 +613,183 @@ footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
     }
   }
   $('quizReset').addEventListener('click', () => { quizAnswers = new Array(QUIZ.length).fill(null); paintQuiz(); });
+
+  // ---------------------------------------------------------------- live dashboard (SVG, drawn from the rounds)
+  const MULT = { easy: 1, medium: 2, hard: 3 };
+  const pointsOf = (r) => r.correct * MULT[r.level] - r.wrong;          // the same as the Excel formula in H2
+  const accOf = (r) => (r.correct + r.wrong ? r.correct / (r.correct + r.wrong) : null);
+  const total = (a) => a.reduce((x, y) => x + y, 0);
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs, text) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const LEVEL_COLOR = { easy: '#2e9e5b', medium: '#2f6fd6', hard: '#d9822b' };
+  function svgBox(label) { const s = svgEl('svg', { viewBox: '0 0 320 190', role: 'img', 'aria-label': label, style: 'direction:ltr' }); s.appendChild(svgEl('title', {}, label)); return s; }
+  function lineChart(pts) {
+    const W = 320, H = 190, L = 34, R = 10, T = 12, B = 26;
+    const lo = Math.min(0, ...pts), hi = Math.max(1, ...pts);
+    const x = (i) => L + (pts.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (pts.length - 1));
+    const y = (v) => T + (hi - v) * (H - T - B) / (hi - lo);
+    const s = svgBox('نقاطك في ' + pts.length + ' جولة، من ' + Math.min(...pts) + ' إلى ' + Math.max(...pts));
+    for (const v of [lo, Math.round((lo + hi) / 2), hi]) {
+      s.appendChild(svgEl('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#e5ece8' }));
+      s.appendChild(svgEl('text', { x: L - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#667' }, String(v)));
+    }
+    s.appendChild(svgEl('polyline', { points: pts.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: '#217346', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+    const step = Math.ceil(pts.length / 10);
+    pts.forEach((v, i) => {
+      s.appendChild(svgEl('circle', { cx: x(i), cy: y(v), r: 4.5, fill: LEVEL_COLOR[rounds[i].level], stroke: '#fff', 'stroke-width': 1.5 }));
+      if (i % step === 0 || i === pts.length - 1) s.appendChild(svgEl('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#667' }, String(i + 1)));
+    });
+    return s;
+  }
+  function barChart() {
+    const W = 320, H = 190, T = 22, B = 30;
+    const avgs = Object.keys(MULT).map((lv) => { const p = rounds.filter((r) => r.level === lv).map(pointsOf); return p.length ? total(p) / p.length : 0; });
+    const hi = Math.max(1, ...avgs);
+    const s = svgBox('متوسط النقاط: ' + Object.keys(MULT).map((lv, i) => LEVELS[lv] + ' ' + avgs[i].toFixed(1)).join('، '));
+    Object.keys(MULT).forEach((lv, i) => {
+      const bw = 62, gx = 40 + i * 92, h = Math.max(0, avgs[i]) * (H - T - B) / hi;
+      s.appendChild(svgEl('rect', { x: gx, y: H - B - h, width: bw, height: h, rx: 6, fill: LEVEL_COLOR[lv] }));
+      s.appendChild(svgEl('text', { x: gx + bw / 2, y: H - B - h - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15171a' }, avgs[i].toFixed(1)));
+      s.appendChild(svgEl('text', { x: gx + bw / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': 13, fill: '#333' }, LEVELS[lv]));
+    });
+    return s;
+  }
+  function donut(right, wrong) {
+    const n = right + wrong, share = n ? right / n : 0, C = 2 * Math.PI * 60;
+    const s = svgBox('صحيح ' + right + ' وخطأ ' + wrong);
+    s.appendChild(svgEl('circle', { cx: 110, cy: 95, r: 60, fill: 'none', stroke: '#f3c2c2', 'stroke-width': 26 }));
+    s.appendChild(svgEl('circle', { cx: 110, cy: 95, r: 60, fill: 'none', stroke: '#2e9e5b', 'stroke-width': 26, 'stroke-dasharray': (C * share) + ' ' + C, transform: 'rotate(-90 110 95)' }));
+    s.appendChild(svgEl('text', { x: 110, y: 102, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#185c37' }, Math.round(share * 100) + '%'));
+    s.appendChild(svgEl('rect', { x: 200, y: 70, width: 14, height: 14, rx: 3, fill: '#2e9e5b' }));
+    s.appendChild(svgEl('text', { x: 220, y: 82, 'font-size': 13, fill: '#333' }, 'صحيح ' + right));
+    s.appendChild(svgEl('rect', { x: 200, y: 96, width: 14, height: 14, rx: 3, fill: '#f3c2c2' }));
+    s.appendChild(svgEl('text', { x: 220, y: 108, 'font-size': 13, fill: '#333' }, 'خطأ ' + wrong));
+    return s;
+  }
+  function paintDash() {
+    const has = rounds.length > 0;
+    $('dashEmpty').hidden = has; $('kpis').hidden = !has; $('charts').hidden = !has;
+    for (const id of ['kpis', 'chartLine', 'chartBars', 'chartDonut']) $(id).textContent = '';
+    if (!has) return;
+    const pts = rounds.map(pointsOf), accs = rounds.map(accOf).filter((a) => a != null);
+    const right = total(rounds.map((r) => r.correct)), wrong = total(rounds.map((r) => r.wrong));
+    for (const [label, value] of [['عدد الجولات', rounds.length], ['مجموع الصحيح', right], ['أفضل نقاط في جولة', Math.max(...pts)], ['متوسط الدقة', accs.length ? Math.round(total(accs) / accs.length * 100) + '%' : '–']]) {
+      const d = el('div', 'kpi'); d.append(el('b', null, String(value)), el('span', null, label)); $('kpis').appendChild(d);
+    }
+    $('chartLine').appendChild(lineChart(pts));
+    $('chartBars').appendChild(barChart());
+    $('chartDonut').appendChild(donut(right, wrong));
+  }
+
+  // ---------------------------------------------------------------- formula puzzle game
+  const LTR = (t) => '⁦' + t + '⁩';   // keep '13 + 18 = 31' in its own order inside an Arabic sentence
+  const NAMES = ['سارة', 'عمر', 'لينا', 'يوسف', 'مريم', 'آدم', 'جود', 'كريم'];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function numberOptions(answer, extra) {
+    const pool = new Set([answer]);
+    for (const c of shuffle([...extra, answer + 1, answer - 1, answer + 2, answer - 2, answer + 3, answer + 5, answer - 4])) {
+      if (pool.size >= 4) break;
+      if (Number.isInteger(c) && c >= 0) pool.add(c);
+    }
+    return shuffle([...pool]).map(String);
+  }
+  const PUZZLES = [
+    ['sumB', (B, C) => ({ f: '=SUM(B2:B4)', a: total(B), o: numberOptions(total(B), [Math.max(...B), total(C)]), why: 'SUM تجمع الخلايا: ' + LTR(B.join(' + ') + ' = ' + total(B)) })],
+    ['maxB', (B, C) => ({ f: '=MAX(B2:B4)', a: Math.max(...B), o: numberOptions(Math.max(...B), [Math.min(...B), ...B]), why: 'MAX تعطي أكبر رقم في العمود.' })],
+    ['minC', (B, C) => ({ f: '=MIN(C2:C4)', a: Math.min(...C), o: numberOptions(Math.min(...C), [Math.max(...C), ...C]), why: 'MIN تعطي أصغر رقم في العمود.' })],
+    ['sumC', (B, C) => ({ f: '=SUM(C2:C4)', a: total(C), o: numberOptions(total(C), [total(B), Math.max(...C)]), why: 'مجموع الأخطاء: ' + LTR(C.join(' + ') + ' = ' + total(C)) })],
+    ['countifB', (B, C) => { const a = B.filter((v) => v > 10).length; return { f: '=COUNTIF(B2:B4,">10")', a, o: shuffle(['0', '1', '2', '3']), why: 'COUNTIF تعدّ الخلايا التي تحقّق الشرط: أكبر من 10.' }; }],
+    ['addRow', (B, C) => ({ f: '=B3+C3', a: B[1] + C[1], o: numberOptions(B[1] + C[1], [B[1] - C[1], B[0] + C[0]]), why: 'نجمع خليتين من الصف 3: ' + LTR(B[1] + ' + ' + C[1] + ' = ' + (B[1] + C[1])) + '.' })],
+    ['ifB2', (B, C) => ({ f: '=IF(B2>10,"نعم","لا")', a: B[0] > 10 ? 'نعم' : 'لا', o: ['نعم', 'لا'], why: LTR('B2 = ' + B[0]) + (B[0] > 10 ? '، وهي أكبر من 10.' : '، وهي ليست أكبر من 10.') })],
+    ['avgPick', () => ({ ask: 'أي صيغة تعطي متوسط عمود «صحيح»؟', a: '=AVERAGE(B2:B4)', o: shuffle(['=AVERAGE(B2:B4)', '=SUM(B2:B4)', '=MAX(B2:B4)', '=COUNT(B2:B4)']), why: 'AVERAGE تحسب المتوسط: المجموع ÷ العدد.' })],
+    ['accRow', (B, C) => { const pct = (b, c) => Math.round(100 * b / (b + c)); const a = pct(B[0], C[0]); return { f: '=B2/(B2+C2)', ask: 'ما دقة الصف 2 (بنسبة مئوية)؟', a: a + '%', o: shuffle([...new Set([a, pct(B[1], C[1]), pct(B[2], C[2]), Math.max(0, a - 7), Math.min(100, a + 6)])].slice(0, 4)).map((v) => v + '%'), why: 'الصحيح ÷ (الصحيح + الخطأ) = ' + LTR(B[0] + ' ÷ ' + (B[0] + C[0])) + '.' }; }],
+    ['countB', () => ({ f: '=COUNT(B2:B4)', a: 3, o: shuffle(['1', '2', '3', '4']), why: 'COUNT تعدّ الخلايا التي فيها أرقام: 3 خلايا.' })],
+  ];
+  let pz = null;   // { B, C, names, qs: [{kind, f, ask, a, o, why}], i, score, streak, answered }
+  function paintSheet() {
+    const t = $('pzSheet'); t.textContent = '';
+    const hr = el('tr'); for (const h of ['', 'A', 'B', 'C']) hr.appendChild(el('th', null, h)); t.appendChild(hr);
+    const rows = [['الاسم', 'صحيح', 'خطأ'], ...pz.names.map((n, i) => [n, pz.B[i], pz.C[i]])];
+    rows.forEach((r, k) => {
+      const tr = el('tr'); tr.appendChild(el('th', null, String(k + 1)));
+      r.forEach((v, j) => { const td = el('td', null, String(v)); td.dataset.cell = 'ABC'[j] + (k + 1); tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+  }
+  function paintPuzzle() {
+    const q = pz.qs[pz.i];
+    $('pzProgress').textContent = 'سؤال ' + (pz.i + 1) + ' من ' + pz.qs.length;
+    const ask = $('pzAsk'); ask.textContent = ''; ask.dataset.kind = q.kind;
+    ask.append(el('span', null, (q.ask || 'ما نتيجة هذه الصيغة؟') + ' '));
+    if (q.f) ask.appendChild(el('code', 'k', q.f));
+    const opts = $('pzOpts'); opts.textContent = '';
+    for (const o of q.o) {
+      const b = el('button', 'btn small', o); b.type = 'button'; b.dataset.v = o;
+      if (/^=/.test(o)) { b.dir = 'ltr'; }
+      b.addEventListener('click', () => answerPuzzle(o));
+      opts.appendChild(b);
+    }
+    $('pzWhy').textContent = ''; $('pzNext').hidden = true;
+    $('pzScore').textContent = 'النتيجة: ' + pz.score; $('pzStreak').textContent = pz.streak > 1 ? ' 🔥 ' + pz.streak : '';
+  }
+  function answerPuzzle(o) {
+    if (pz.answered) return;
+    pz.answered = true;
+    const q = pz.qs[pz.i], right = String(q.a) === o;
+    if (right) { pz.score++; pz.streak++; } else pz.streak = 0;
+    for (const b of $('pzOpts').children) { b.disabled = true; if (b.dataset.v === String(q.a)) b.classList.add('right'); else if (b.dataset.v === o) b.classList.add('wrong'); }
+    const why = $('pzWhy'); why.textContent = '';
+    if (right) why.append('✔️ صحيح! ' + q.why);
+    else { why.append('✖️ الجواب: '); why.appendChild(el('code', 'k', String(q.a))); why.append(' — ' + q.why); }
+    $('pzScore').textContent = 'النتيجة: ' + pz.score; $('pzStreak').textContent = pz.streak > 1 ? ' 🔥 ' + pz.streak : '';
+    if (pz.i < pz.qs.length - 1) { $('pzNext').hidden = false; $('pzNext').focus(); return; }
+    $('pzProgress').textContent = 'انتهى اللغز: ' + pz.score + ' من ' + pz.qs.length;
+    if (pz.score > puzzleBest) {
+      puzzleBest = pz.score; store.set('excelPuzzleBest', puzzleBest); paintProgress();
+      if (pz.score >= 7) toast('🧩 حصلت على وسام لغز الصيغ!');
+    }
+  }
+  $('pzNext').addEventListener('click', () => { pz.i++; pz.answered = false; paintPuzzle(); });
+  function newPuzzle() {
+    const B = [rnd(6, 20), rnd(6, 20), rnd(6, 20)], C = [rnd(0, 6), rnd(0, 6), rnd(0, 6)];
+    pz = { B, C, names: shuffle(NAMES).slice(0, 3), i: 0, score: 0, streak: 0, answered: false,
+      qs: shuffle(PUZZLES).slice(0, 8).map(([kind, make]) => Object.assign({ kind }, make(B, C))) };
+    paintSheet(); paintPuzzle();
+  }
+  $('pzStart').addEventListener('click', newPuzzle);
+
+  // ---------------------------------------------------------------- certificate (drawn in the browser, saved as a PNG)
+  $('certBtn').addEventListener('click', () => {
+    if (done.size < 7) { $('certMsg').textContent = 'أنهِ المستويات السبعة أولًا: بقي لك ' + (7 - done.size) + '.'; return; }
+    const name = $('certName').value.replace(/[\u0000-\u001f\u007f‪-‮⁦-⁩]/g, '').trim().slice(0, 20);
+    const c = $('certCanvas'), x = c.getContext('2d');
+    const FONT = '"Segoe UI", Tahoma, Arial, sans-serif';
+    x.fillStyle = '#fffdf6'; x.fillRect(0, 0, 1200, 850);
+    x.strokeStyle = '#217346'; x.lineWidth = 18; x.strokeRect(24, 24, 1152, 802);
+    x.strokeStyle = '#d4a017'; x.lineWidth = 4; x.strokeRect(54, 54, 1092, 742);
+    x.direction = 'rtl'; x.textAlign = 'center';
+    x.fillStyle = '#0f3d24'; x.font = 'bold 60px ' + FONT; x.fillText('🏅 شهادة خبير لوحات القيادة', 600, 180);
+    x.fillStyle = '#525866'; x.font = '32px ' + FONT; x.fillText('تُمنح هذه الشهادة إلى', 600, 260);
+    x.fillStyle = '#185c37'; x.font = 'bold 76px ' + FONT; x.fillText(name || 'بطل البيانات', 600, 360);
+    x.fillStyle = '#15171a'; x.font = '30px ' + FONT;
+    x.fillText('على إنجاز مهمة لوحة القيادة في Excel بمستوياتها السبعة:', 600, 440);
+    x.fillText('لعبة ← جدول ← صيغ ← تنسيق ← مخططات ← لوحة قيادة ← مشاركة', 600, 490);
+    const pts = rounds.map(pointsOf);
+    x.fillStyle = '#525866'; x.font = '28px ' + FONT;
+    x.fillText('الجولات: ' + rounds.length + '   ·   أفضل نقاط: ' + (pts.length ? Math.max(...pts) : 0) + '   ·   نقاط الخبرة: ' + $('xp').textContent, 600, 560);
+    x.font = '64px ' + FONT; x.fillText($('badges').textContent || '⭐', 600, 650);
+    x.fillStyle = '#525866'; x.font = '24px ' + FONT;
+    x.fillText(new Date().toLocaleDateString('ar') + '   ·   AI Classroom', 600, 740);
+    c.hidden = false;
+    c.toBlob((blob) => {
+      if (!blob) { $('certMsg').textContent = 'لم ينجح الحفظ. انقر بزر الفأرة الأيمن على الشهادة واحفظ الصورة.'; return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'certificate.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('certMsg').textContent = '🎉 حُفظت شهادتك باسم certificate.png في مجلد التنزيلات.';
+    }, 'image/png');
+  });
 
   paintProgress();
   paintRounds();

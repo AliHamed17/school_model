@@ -81,6 +81,9 @@ kbd{font:inherit;font-size:13px;background:#eef3f7;border:1px solid var(--border
 .battle select{font:inherit;padding:4px 6px;border:1px solid var(--border);border-radius:8px;background:#fff}
 .battle td.total{font-weight:800;white-space:nowrap}
 .winner{font-weight:800;margin:8px 0}
+.spin{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reels{display:flex;gap:6px;flex-wrap:wrap}
+.reel{background:#fff7d6;border:1px solid #ead887;border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px}
 .tw{overflow-x:auto}
 #ageList strong{display:block;margin-top:8px}
 #ageList ul{margin:4px 0 6px}
@@ -211,7 +214,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
         t('netlify', 'Got an index.html file from an AI? Put it in a folder, drag the folder onto the page and you get a live link. Make a free account to keep it.'),
         t('aistudio', "Google's app builder. You can share a project with a link. A public web address uses Google Cloud, which may need billing."),
       ] },
-    { id: 'builders', icon: '🚀', label: 'AI builders', tag: 'Base44, Gemini, Lovable…', title: 'AI website and app builders', share: true, battle: true,
+    { id: 'builders', icon: '🚀', label: 'AI builders', tag: 'Base44, Gemini, Lovable…', title: 'AI website and app builders', share: true, battle: true, spin: true,
       what: 'Describe a website or an app and an AI builds all of it. Try the same prompt in two builders and find out which one does it better.',
       steps: ['Pick a builder and paste your prompt (Ctrl+V).', 'Open a second builder with the same prompt. Score both in the Builder battle below.', 'Publish the winner and add its link to the class gallery.'],
       prompt: 'Build a web app about {topic} for my class: a home page, a quiz with 5 questions and a score, and a page with 3 fun facts. Use bright colors and make it work on a phone.',
@@ -455,6 +458,39 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
     return g;
   }
 
+  // ---- Spin an idea: three reels write a surprising app idea into the prompt box (it keeps following the topic)
+  const REELS = [
+    ['a quiz app', 'a mini game', 'a fan website', 'a class shop', 'a habit tracker', 'a story maker', 'a music mixer', 'a weather dashboard', 'a flashcard app', 'a comic maker'],
+    ['for my classmates', 'for little kids', 'for my grandparents', 'for football fans', 'for new students', 'for a science museum', 'for a school trip', 'for gamers'],
+    ['with a 60-second timer', 'with a secret bonus level', 'with confetti when you win', 'that works in Arabic and English', 'with a dark mode button', 'with a high-score table saved on this device', 'with sound effects you can turn off', 'with three difficulty levels'],
+  ];
+  const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+  function spinBox(g, ta) {
+    const box = el('div', 'spin'); box.id = 'spin';
+    const btn = el('button', 'btn small', '🎰 Spin an idea'); btn.type = 'button'; btn.id = 'spinBtn';
+    const reels = el('div', 'reels'); reels.id = 'reels'; reels.setAttribute('aria-live', 'polite');
+    const slots = REELS.map(() => { const r = el('span', 'reel', '❔'); reels.appendChild(r); return r; });
+    btn.addEventListener('click', () => {
+      const pick = REELS.map(pickOne);
+      const finish = () => {
+        pick.forEach((w, i) => { slots[i].textContent = w; });
+        const tpl = 'Build ' + pick[0] + ' about {topic} ' + pick[1] + ', ' + pick[2] + '. Make it colourful and make it work on a phone.';
+        edited.delete(g.id); ideaTpl.set(g.id, tpl); ta.value = fillPrompt(tpl);
+        btn.disabled = false;
+        toast('New idea in your prompt box. Paste it into two builders and let them battle!');
+      };
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+      btn.disabled = true;
+      let n = 0;
+      const spinning = setInterval(() => {
+        slots.forEach((s, i) => { s.textContent = pickOne(REELS[i]); });
+        if (++n >= 10) { clearInterval(spinning); finish(); }
+      }, 70);
+    });
+    box.append(el('strong', null, 'Need an idea?'), btn, reels);
+    return box;
+  }
+
   // ---- Builder battle: the same prompt in two or three builders, scored by the student (kept in this browser only)
   const BATTLE_BUILDERS = ['Gemini', 'Base44', 'Canva Code', 'Lovable', 'Bolt', 'v0', 'Replit', 'Google AI Studio'];
   const CRITERIA = ['Looks', 'Works', 'Easy to change'];
@@ -581,6 +617,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
     });
     rec.appendChild(use);
     pb.appendChild(rec);
+    if (g.spin) pb.appendChild(spinBox(g, ta));
     box.appendChild(pb);
     panel.appendChild(box);
 
