@@ -75,6 +75,13 @@ details .grid{margin-top:10px}
 kbd{font:inherit;font-size:13px;background:#eef3f7;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:0 6px}
 .recipe label{font-size:14px;margin-top:8px}
 .recipe .btn{margin-top:10px}
+.battle table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+.battle th,.battle td{border:1px solid var(--border);padding:6px 8px;text-align:left}
+.battle th{background:#f3f7fa}
+.battle select{font:inherit;padding:4px 6px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.battle td.total{font-weight:800;white-space:nowrap}
+.winner{font-weight:800;margin:8px 0}
+.tw{overflow-x:auto}
 #ageList strong{display:block;margin-top:8px}
 #ageList ul{margin:4px 0 6px}
 footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
@@ -176,6 +183,12 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
     canvapres: { name: 'Canva presentations', url: 'https://www.canva.com/create/presentations/', sign: 'Free Canva account (Google sign-in)', free: 'Free' },
     grammarly: { name: 'Grammarly', url: 'https://www.grammarly.com/', sign: 'Free account', free: 'Free plan' },
     gamma:     { name: 'Gamma', url: 'https://gamma.app/', sign: 'Free account', free: 'Free starter credits', age: 'Age rule unclear: ask your teacher', ai: true },
+    base44:    { name: 'Base44', url: 'https://base44.com/', sign: 'Free account', free: 'Free: 25 messages a month', ai: true },
+    v0:        { name: 'v0 by Vercel', url: 'https://v0.app/', sign: 'Free account', free: 'Free: a few messages a day', age: 'Age rule unclear: ask your teacher', ai: true },
+    replit:    { name: 'Replit', url: 'https://replit.com/', sign: 'Free account', free: 'Free: daily AI credits', age: '13+ (under 18: ask a parent)', ai: true },
+    mission:   { name: 'Excel dashboard mission (Arabic)', url: '@excel', sign: 'No account', free: 'Free' },
+    excelweb:  { name: 'Excel for the web', url: 'https://excel.cloud.microsoft/', sign: 'Free Microsoft account', free: 'Free' },
+    sheets:    { name: 'Google Sheets', url: 'https://docs.google.com/spreadsheets/create', sign: 'Google account', free: 'Free' },
   };
   const t = (key, how) => Object.assign({ key }, T[key], { how });
   const SHARE_AND_EXPORT = 'To get a link, choose Share and export, then Share.';
@@ -190,12 +203,29 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
       others: [
         t('sites', 'No coding. Choose a template, type your text, click Publish and copy the link. A school Google account may block it: use your personal one.'),
         t('canvacode', 'Our step-by-step guide opens first, then Canva. Publish and copy the link.'),
+        t('base44', 'Builds a website or app with pages and a database from one prompt. Free: 25 messages a month.'),
       ],
       more: [
         t('bolt', 'Builds a whole website from your prompt and hosts it for you. Click Publish, then copy the link.'),
         t('lovable', 'Builds a website from your prompt. The free plan is small, so plan your changes. Click Publish, then copy the link.'),
         t('netlify', 'Got an index.html file from an AI? Put it in a folder, drag the folder onto the page and you get a live link. Make a free account to keep it.'),
         t('aistudio', "Google's app builder. You can share a project with a link. A public web address uses Google Cloud, which may need billing."),
+      ] },
+    { id: 'builders', icon: '🚀', label: 'AI builders', tag: 'Base44, Gemini, Lovable…', title: 'AI website and app builders', share: true, battle: true,
+      what: 'Describe a website or an app and an AI builds all of it. Try the same prompt in two builders and find out which one does it better.',
+      steps: ['Pick a builder and paste your prompt (Ctrl+V).', 'Open a second builder with the same prompt. Score both in the Builder battle below.', 'Publish the winner and add its link to the class gallery.'],
+      prompt: 'Build a web app about {topic} for my class: a home page, a quiz with 5 questions and a score, and a page with 3 fun facts. Use bright colors and make it work on a phone.',
+      best: t('gemini', 'Click Canvas and paste your prompt. Free with your Google account, and you can share the result with a link (Share and export, then Share).'),
+      others: [
+        t('base44', 'Builds a full app from one prompt, with pages, a database and logins. The free plan gives 25 messages a month, so plan your changes.'),
+        t('canvacode', "Canva's own AI builder. Our step-by-step guide opens first."),
+      ],
+      more: [
+        t('lovable', 'Builds a website or app from your prompt. Under 18 you need a parent to allow it.'),
+        t('bolt', 'Builds and hosts a whole app. Adults only.'),
+        t('v0', 'Makes beautiful pages and apps from a prompt. Free daily messages.'),
+        t('replit', 'An AI agent that builds and runs apps. Under 18 you need a parent to allow it.'),
+        t('aistudio', "Google's app builder. Adults only."),
       ] },
     { id: 'app', icon: '📱', label: 'App', tag: 'Phone and web apps', title: 'Make an app', share: true,
       what: 'Let an AI build a working app, like a quiz or a calculator, or build a real phone app yourself with blocks.',
@@ -205,6 +235,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
       others: [
         t('appinv', 'Snap colorful blocks together to build a real Android app. Made by MIT. Test it on a phone with the free MIT AI2 Companion app.'),
         t('thunk', 'Build iPhone and Android apps with blocks. Test on your phone with the Thunkable app.'),
+        t('base44', 'Builds a working app with logins and a database from one prompt. Free: 25 messages a month.'),
       ],
       more: [
         t('bolt', 'Builds a working web app from your prompt, with hosting included. Click Publish for a link.'),
@@ -261,6 +292,17 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
       more: [
         t('firefly', "Adobe's picture AI. Free credits each month."),
       ] },
+    { id: 'excel', icon: '📊', label: 'Excel', tag: 'Dashboards and charts', title: 'Excel dashboard mission', share: true,
+      what: 'Play a quick game, collect your own scores, then turn them into formulas, charts and a dashboard in Excel or Google Sheets.',
+      steps: ['Open our mission page (in Arabic) and play the game to collect your data.', 'Copy your data into Excel or Google Sheets and follow the seven levels.', 'Share your dashboard link with the class gallery.'],
+      prompt: 'I have an Excel table with these columns: Round, Level, Correct, Wrong, Seconds per answer. Explain step by step, in simple Arabic, how to calculate my accuracy and make a line chart of my points per round. Guide me, do not do it for me.',
+      best: t('mission', 'Our class mission, in Arabic: a maths game that records your scores, seven levels from a table to a dashboard, and a chart quiz.'),
+      others: [
+        t('excelweb', 'Excel in the browser. Charts, slicers and Copilot help. Free with a Microsoft account.'),
+        t('sheets', 'Google Sheets works the same way for this mission. Free with your Google account.'),
+        t('copilot', 'Stuck on a formula? Ask it to explain, in Arabic.'),
+      ],
+      more: [] },
     { id: 'study', icon: '📚', label: 'Study', tag: 'Learn, practice, translate', title: 'Study smarter',
       what: 'Learn a topic step by step, make flashcards, translate words and practice maths. Use the AI as a tutor, not as an answer machine.',
       steps: ['Open a tool. Paste your prompt (Ctrl+V) if it takes one.', 'Answer the questions the tutor asks you. Try before you look at the answer.', 'Test yourself with flashcards or a quiz, then check the facts in your book.'],
@@ -329,6 +371,14 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
       ['Mascot', 'A friendly cartoon mascot for {topic}, simple shapes, bright colors, no text.'],
       ['Poster art', 'A flat illustration of {topic} for a school poster, bold colors, no text.'],
       ['Comic panel', 'A comic panel about {topic}: two characters talking, simple shapes, bright colors, no text.']] },
+    builders: { verb: 'Build an app', ideas: [
+      ['Quiz app', 'Build a quiz app about {topic}: 10 questions, a timer, a score and a Play again button. Bright colors, works on a phone.'],
+      ['School fair shop', 'Build a small shop page for a school fair about {topic}: product cards with pictures, a cart and a total price. No real payments.'],
+      ['Class poll', 'Build a class poll app about {topic}: three questions, big answer buttons and a results page with a bar chart.']] },
+    excel: { verb: 'Help me with Excel', ideas: [
+      ['Explain a formula', 'Explain this Excel formula in simple Arabic, word by word: =AVERAGEIF(B2:B21,"صعب",H2:H21)'],
+      ['Which chart?', 'I want to show how my points changed from round 1 to round 10. Which Excel chart is best, and why? Answer in simple Arabic.'],
+      ['Dashboard ideas', 'Give me 5 ideas for a colourful Excel dashboard about my game scores about {topic}: which numbers to show big and which charts to add. Answer in Arabic.']] },
     study: { verb: 'Teach me', ideas: [
       ['Quiz me', 'Quiz me about {topic} with 5 questions, one at a time. Wait for my answer, then tell me if I am right and why.'],
       ['Flashcards', 'Make 10 flashcards about {topic}: a question on one line and the answer on the next line.'],
@@ -368,10 +418,11 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   function openLink(tool, primary) {
-    const internal = tool.url === '@studio';
-    const url = internal ? ROOT + 'studio/' : tool.url;
+    const INTERNAL = { '@studio': 'studio/', '@excel': 'excel/' };          // our own pages, opened in the same tab
+    const internal = tool.url in INTERNAL;
+    const url = internal ? ROOT + INTERNAL[tool.url] : tool.url;
     if (!internal && !SAFE_URL.test(url)) return null;                         // never link to anything unexpected
-    const a = el('a', 'btn' + (primary ? ' primary' : ' small'), 'Open ' + tool.name + (internal ? ' guide' : ' ↗'));
+    const a = el('a', 'btn' + (primary ? ' primary' : ' small'), 'Open ' + tool.name + (tool.url === '@studio' ? ' guide' : internal ? '' : ' ↗'));
     a.href = url; a.dataset.tool = tool.name;
     if (!internal) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     if (tool.ai) {
@@ -402,6 +453,65 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
     const g = el('div', 'grid');
     for (const tool of list) g.appendChild(toolCard(tool, false));
     return g;
+  }
+
+  // ---- Builder battle: the same prompt in two or three builders, scored by the student (kept in this browser only)
+  const BATTLE_BUILDERS = ['Gemini', 'Base44', 'Canva Code', 'Lovable', 'Bolt', 'v0', 'Replit', 'Google AI Studio'];
+  const CRITERIA = ['Looks', 'Works', 'Easy to change'];
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  function battleBox() {
+    let rows = null;
+    try { rows = JSON.parse(localStorage.getItem('canvaBattle') || 'null'); } catch (_) {}
+    const valid = Array.isArray(rows) && rows.length === 3 && rows.every((r) => r && typeof r.b === 'string' && Array.isArray(r.s) && r.s.length === 3);
+    if (!valid) rows = [{ b: 'Gemini', s: [0, 0, 0] }, { b: 'Base44', s: [0, 0, 0] }, { b: '', s: [0, 0, 0] }];
+    rows.forEach((r) => { if (!BATTLE_BUILDERS.includes(r.b)) r.b = ''; r.s = r.s.map((v) => Math.max(0, Math.min(5, Math.round(Number(v) || 0)))); });
+    const save = () => { try { localStorage.setItem('canvaBattle', JSON.stringify(rows)); } catch (_) {} };
+    const box = el('section', 'panel battle'); box.id = 'battle';
+    box.append(el('h2', null, '⚔️ Builder battle'), el('p', 'sub', 'Paste the same prompt into two or three builders. Score each one from 1 star (bad) to 5 stars (great). The page adds it up.'));
+    const table = el('table'); const hr = el('tr');
+    for (const h of ['Builder', ...CRITERIA, 'Total']) hr.appendChild(el('th', null, h));
+    const thead = el('thead'); thead.appendChild(hr);
+    const tbody = el('tbody'); table.append(thead, tbody);
+    const result = el('p', 'winner'); result.id = 'battleWinner'; result.setAttribute('aria-live', 'polite');
+    const totals = [];
+    const update = () => {
+      rows.forEach((r, i) => { totals[i].textContent = r.b && r.s.some(Boolean) ? sum(r.s) + ' / 15' : '–'; });
+      const scored = rows.filter((r) => r.b && r.s.every(Boolean));
+      if (scored.length < 2) { result.textContent = 'Score at least two builders on all three points to see the winner.'; return; }
+      const best = Math.max(...scored.map((r) => sum(r.s)));
+      const win = scored.filter((r) => sum(r.s) === best).map((r) => r.b);
+      result.textContent = win.length > 1 ? '🤝 It is a tie: ' + win.join(' and ') + '.' : '🏆 Winner: ' + win[0] + '!';
+    };
+    rows.forEach((r, i) => {
+      const tr = el('tr');
+      const td0 = el('td'); const pick = el('select'); pick.id = 'battleBuilder' + i; pick.setAttribute('aria-label', 'Builder ' + (i + 1));
+      pick.appendChild(new Option('Choose…', ''));
+      for (const n of BATTLE_BUILDERS) pick.appendChild(new Option(n, n));
+      pick.value = r.b;
+      pick.addEventListener('change', () => { r.b = pick.value; save(); update(); });
+      td0.appendChild(pick); tr.appendChild(td0);
+      CRITERIA.forEach((c, k) => {
+        const td = el('td'); const s = el('select'); s.className = 'score'; s.dataset.row = i; s.dataset.k = k;
+        s.setAttribute('aria-label', c + ', builder ' + (i + 1));
+        s.appendChild(new Option('–', '0'));
+        for (let v = 1; v <= 5; v++) s.appendChild(new Option('★'.repeat(v), String(v)));
+        s.value = String(r.s[k]);
+        s.addEventListener('change', () => { r.s[k] = Number(s.value); save(); update(); });
+        td.appendChild(s); tr.appendChild(td);
+      });
+      const tdt = el('td', 'total'); totals[i] = tdt; tr.appendChild(tdt);
+      tbody.appendChild(tr);
+    });
+    const copy = el('button', 'btn small', 'Copy my results'); copy.type = 'button'; copy.id = 'battleCopy';
+    copy.addEventListener('click', async () => {
+      const lines = rows.filter((r) => r.b).map((r) => r.b + ': ' + CRITERIA.map((c, k) => c + ' ' + r.s[k]).join(', ') + ' (total ' + sum(r.s) + '/15)');
+      const ok = await copyText('Builder battle about ' + (topic.trim() || 'my project') + '\n' + lines.join('\n') + '\n' + result.textContent);
+      toast(ok ? 'Results copied. Paste them in your gallery note or your notebook.' : 'Could not copy automatically.');
+    });
+    const tw = el('div', 'tw'); tw.appendChild(table);
+    box.append(tw, result, copy);
+    update();
+    return box;
   }
 
   function renderPanel(g) {
@@ -484,6 +594,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
       d.appendChild(toolGrid(g.more));
       panel.appendChild(d);
     }
+    if (g.battle) panel.appendChild(battleBox());
     if (g.share) {
       const s = el('div', 'sharebox');
       s.append(el('strong', null, 'When your link is ready'),

@@ -97,16 +97,19 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
       <a class="btn primary" id="navStudio" href="#">🌐 Build a website (Canva Code)</a>
       <a class="btn" id="navNext" href="#">🚀 Take my design further</a>
       <a class="btn" id="navGallery" href="#">Class gallery</a>
+      <a class="btn" id="navExcel" href="#">📊 Excel mission</a>
     </nav>
     <div class="make" role="group" aria-labelledby="makeLbl">
       <div class="lbl" id="makeLbl">🧰 Make something with AI. Click one:</div>
       <div class="chips" id="makeChips">
         <a href="#" data-id="website">🌐 Website</a>
+        <a href="#" data-id="builders">🚀 AI builders</a>
         <a href="#" data-id="app">📱 App</a>
         <a href="#" data-id="game">🎮 Game</a>
         <a href="#" data-id="design">🎨 Design · Figma</a>
         <a href="#" data-id="video">🎬 Video</a>
         <a href="#" data-id="image">🖼️ Pictures</a>
+        <a href="#" data-id="excel">📊 Excel</a>
         <a href="#" data-id="study">📚 Study</a>
         <a href="#" data-id="write">✍️ Write</a>
         <a href="#" data-id="chat">🤖 Ask AI</a>
@@ -200,6 +203,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   $('nextBtn').href = ROOT + 'next/';
   $('navGallery').href = ROOT + 'gallery/';
   $('createBtn').href = ROOT + 'create/';
+  $('navExcel').href = ROOT + 'excel/';
   for (const a of document.querySelectorAll('#makeChips a')) a.href = ROOT + 'create/#' + a.dataset.id;
   const configured =
     /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec$/.test(API) ||

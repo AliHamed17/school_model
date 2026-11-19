@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهمة لوحة القيادة في Excel | AI Classroom</title>
+<meta name="description" content="العب لعبة حساب سريعة، اجمع بياناتك، وابنِ في Excel جدولًا وصيغًا ومخططات ولوحة قيادة.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--ink:#15171a;--sub:#525866;--border:#dbe1e6;--bg:#f4f7f5;--g:#217346;--g2:#185c37;--soft:#e8f5ec;--gold:#b7791f;--warn-bg:#fff8db;--warn-border:#ead887;--bad:#b42318}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+header{background:linear-gradient(135deg,#0f3d24,#217346);color:#fff;padding:26px 0 22px;margin-bottom:18px}
+header .wrap{padding-bottom:0}
+.eyebrow{font-size:13px;letter-spacing:.06em;opacity:.85;font-weight:700}
+h1{margin:6px 0 8px;font-size:clamp(25px,4.4vw,36px);line-height:1.25}
+header p{margin:4px 0;opacity:.95;max-width:760px}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+.btn:hover{border-color:#8fc4a4}
+.btn.primary{background:var(--g);border-color:var(--g);color:#fff}
+.btn.primary:hover{background:var(--g2)}
+.btn.small{padding:6px 12px;font-size:14.5px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+header .btn{border-color:transparent}
+:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:16px 0}
+.panel h2{margin:0 0 8px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.3}
+h3{margin:16px 0 6px;font-size:18.5px}
+.sub{color:var(--sub);font-size:15px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.level.done .num{background:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+ol,ul{padding-inline-start:26px;margin:8px 0}
+li{margin:6px 0}
+.tip,.explain,.check{border-radius:10px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--warn-bg);border:1px solid var(--warn-border)}
+.explain{background:#eef2fb;border:1px solid #cdd7ef}
+.check{background:var(--soft);border:1px solid #b9dfc6}
+code.f,code.k,.ltr{direction:ltr;unicode-bidi:isolate}
+code.f,code.k{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-align:left;font:15px Consolas,"Courier New",monospace;background:#eef3f0;border:1px solid #cfe0d6;border-radius:6px;padding:1px 8px;margin:1px 2px}
+code.f{cursor:pointer}
+code.f:hover{background:#dff0e6;border-color:#8fc4a4}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:start;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+kbd{direction:ltr;unicode-bidi:isolate;font:13.5px Consolas,monospace;background:#f1f3f5;border:1px solid #cfd4da;border-bottom-width:2px;border-radius:5px;padding:0 6px}
+
+/* progress */
+.progress{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.bar{height:14px;background:#e5ece8;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c94c,#217346);transition:width .4s}
+#badges{font-size:26px;letter-spacing:4px;min-height:34px}
+.xp{font-weight:800;color:var(--g2)}
+
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.arena{background:#0f3d24;color:#fff;border-radius:14px;padding:16px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.arena .q{font-size:clamp(30px,6vw,44px);font-weight:800;direction:ltr;unicode-bidi:isolate}
+.arena .timer{font-size:20px;font-weight:700;color:#f2c94c}
+.arena form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.arena input{font:inherit;font-size:24px;width:150px;text-align:center;border-radius:10px;border:2px solid #8fc4a4;padding:6px 8px;direction:ltr}
+.arena .fb{min-height:1.6em;font-weight:700}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.levels button[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--g)}
+.levels button[aria-pressed="true"] .sub{color:#d9eee2}
+.stat{font-size:15px;color:var(--sub)}
+#roundsTable td{text-align:center}
+#roundsTable td:nth-child(2){text-align:start}
+
+/* quiz */
+.qcard{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:10px 0}
+.qcard p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button.right{background:#e8f5ec;border-color:#4caf7a}
+.opts button.wrong{background:#fdecec;border-color:#e08080}
+.why{font-size:14.5px;color:var(--sub);margin-top:6px}
+
+.donebtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.prompt{background:#f7f9f8;border:1px dashed #b9c7bf;border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#15171a;color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;max-width:90vw;z-index:9;box-shadow:0 6px 24px #0003}
+footer{font-size:13.5px;color:var(--sub);text-align:center;margin-top:24px}
+@media (max-width:760px){.game{grid-template-columns:1fr}.panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">الذكاء الاصطناعي وتعلّم الآلة · نشاط صفّي · Excel</div>
+    <h1>🎮📊 مهمة لوحة القيادة: العب، اجمع بياناتك، وابنِ Dashboard</h1>
+    <p>في هذه المهمة تلعب لعبة حساب سريعة فتصنع <strong>بياناتك الخاصة</strong>. ثم تحوّلها في Excel إلى جدول وصيغ ومخططات و<strong>لوحة قيادة</strong> جميلة. كل مستوى تنهيه يعطيك نجمة ونقاط خبرة.</p>
+    <nav class="top">
+      <a class="btn" id="navMain" href="../">→ رقم حاسوبي</a>
+      <a class="btn" id="navCreate" href="../create/#excel">🧰 اصنع بالذكاء الاصطناعي</a>
+      <a class="btn" id="navGallery" href="../gallery/">معرض الصف</a>
+      <a class="btn primary" id="dlStarter" href="files/Dashboard_Mission_Starter_AR.xlsx" download>⬇️ ملف البداية (Excel)</a>
+      <a class="btn" id="dlExample" href="files/Dashboard_Mission_Example_AR.xlsx" download>👀 مثال جاهز</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><div class="panel"><p>هذه الصفحة تحتاج إلى JavaScript.</p></div></noscript>
+
+  <section class="panel" aria-labelledby="pTitle">
+    <div class="progress">
+      <div>
+        <h2 id="pTitle" style="margin:0">🏁 تقدّمك</h2>
+        <div class="sub"><span id="doneCount">0</span> من 7 مستويات · <span class="xp"><span id="xp">0</span> نقطة خبرة</span></div>
+      </div>
+      <div id="badges" aria-label="أوسمتك"></div>
+      <div class="bar" style="grid-column:1/-1" role="progressbar" aria-label="تقدّم المهمة" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="bar"><i></i></div>
+    </div>
+    <p class="sub" style="margin:8px 0 0">🥉 بعد 3 مستويات · 🥈 بعد 5 · 🥇 بعد 7 · 🏆 لمن يجيب عن 7 أسئلة أو أكثر في تحدّي المخططات. تقدّمك محفوظ في هذا المتصفح فقط.</p>
+  </section>
+
+  <!-- ================================================================ 1 -->
+  <section class="panel level" data-level="1" aria-labelledby="l1">
+    <h2 id="l1"><span class="num">1</span> 🎮 العب واجمع بياناتك</h2>
+    <p>كل جولة مدتها <strong id="secs">30</strong> ثانية. أجب عن أكبر عدد ممكن من المسائل. <strong>العب 8 جولات على الأقل</strong> وجرّب المستويات الثلاثة. بعد كل جولة يُضاف سطر جديد إلى جدول بياناتك.</p>
+    <div class="game">
+      <div>
+        <div class="levels" role="group" aria-label="اختر المستوى">
+          <button type="button" class="btn" data-level="easy" aria-pressed="true">😊 سهل <span class="sub">(+ و −)</span></button>
+          <button type="button" class="btn" data-level="medium" aria-pressed="false">🙂 متوسط <span class="sub">(× و ÷)</span></button>
+          <button type="button" class="btn" data-level="hard" aria-pressed="false">🔥 صعب <span class="sub">(خطوتان)</span></button>
+        </div>
+        <div class="row"><button type="button" class="btn primary" id="startBtn">▶️ ابدأ الجولة</button><span class="stat" id="roundInfo">الجولة رقم 1</span></div>
+        <p class="stat">نقاط كل إجابة صحيحة: سهل ×1، متوسط ×2، صعب ×3. ستحسب النقاط بنفسك في Excel!</p>
+      </div>
+      <div class="arena" aria-live="polite">
+        <div class="timer" id="timer">⏱️ جاهز؟</div>
+        <div class="q" id="question">؟</div>
+        <form id="answerForm" autocomplete="off">
+          <input id="answer" inputmode="numeric" aria-label="إجابتك" disabled>
+          <button type="submit" class="btn" id="answerBtn" disabled>✔️</button>
+        </form>
+        <div class="fb" id="feedback"></div>
+        <div class="stat" style="color:#d9eee2" id="live">صحيح: 0 · خطأ: 0</div>
+      </div>
+    </div>
+
+    <h3>📋 جدول بياناتك (<span id="roundCount">0</span> جولة)</h3>
+    <div class="tw"><table id="roundsTable">
+      <thead><tr><th>الجولة</th><th>المستوى</th><th>صحيح</th><th>خطأ</th><th>متوسط الزمن (ث)</th><th>الوقت</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="row">
+      <button type="button" class="btn primary" id="copyRounds">📋 نسخ البيانات إلى Excel</button>
+      <button type="button" class="btn" id="csvRounds">⬇️ تنزيل ملف CSV</button>
+      <button type="button" class="btn small" id="clearRounds">🗑️ مسح كل الجولات</button>
+    </div>
+    <div class="tip"><strong>كيف تنقلها إلى Excel؟</strong> افتح <strong>ملف البداية</strong>، اذهب إلى ورقة <code class="k">Data</code>، انقر الخلية <code class="k">A2</code> ثم اضغط <kbd>Ctrl</kbd>+<kbd>V</kbd>. البيانات التجريبية الموجودة هناك ستُستبدل ببياناتك.</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="1" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 2 -->
+  <section class="panel level" data-level="2" aria-labelledby="l2">
+    <h2 id="l2"><span class="num">2</span> 📋 حوّلها إلى جدول</h2>
+    <ol>
+      <li>في ورقة <code class="k">Data</code> انقر أي خلية في بياناتك.</li>
+      <li>اضغط <kbd>Ctrl</kbd>+<kbd>T</kbd> ثم تأكّد من اختيار <strong>«يحتوي الجدول على رؤوس»</strong> واضغط موافق.</li>
+      <li>من تبويب <strong>تصميم الجدول</strong> اختر لونًا يعجبك.</li>
+      <li>من <strong>عرض ← تجميد الأجزاء ← تجميد الصف العلوي</strong> حتى تبقى العناوين ظاهرة.</li>
+    </ol>
+    <div class="explain">💡 <strong>لماذا جدول؟</strong> عندما تكتب صيغة في سطر واحد، يكملها Excel تلقائيًا لكل السطور، وعندما تضيف جولة جديدة يكبر الجدول وحده.</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="2" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 3 -->
+  <section class="panel level" data-level="3" aria-labelledby="l3">
+    <h2 id="l3"><span class="num">3</span> 🧮 الصيغ: دع Excel يحسب عنك</h2>
+    <p>أضف ثلاثة أعمدة جديدة. انقر الصيغة لنسخها، ثم الصقها في الخلية المذكورة.</p>
+    <div class="tw"><table>
+      <thead><tr><th>الخلية</th><th>العنوان</th><th>الصيغة</th><th>ماذا تفعل؟</th></tr></thead>
+      <tbody>
+        <tr><td><code class="k">G2</code></td><td>الدقة</td><td><code class="f">=C2/(C2+D2)</code></td><td>الإجابات الصحيحة ÷ كل الإجابات. اجعلها نسبة مئوية من زر <strong>%</strong>.</td></tr>
+        <tr><td><code class="k">H2</code></td><td>النقاط</td><td><code class="f">=C2*IF(B2="صعب",3,IF(B2="متوسط",2,1))-D2</code></td><td>الصحيح × قيمة المستوى، ثم نطرح الأخطاء.</td></tr>
+        <tr><td><code class="k">I2</code></td><td>التقييم</td><td><code class="f">=IF(G2&gt;=0.9,"🏆 ممتاز",IF(G2&gt;=0.7,"👍 جيد","💪 تدرّب أكثر"))</code></td><td>كلمة تشجيع حسب دقتك.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="explain">💡 <strong>الدالة <code class="k">IF</code></strong> تسأل سؤالًا: إذا كان صحيحًا تعطي الجواب الأول، وإلا الجواب الثاني. في <code class="k">H2</code> سألنا سؤالين متتاليين: هل المستوى «صعب»؟ وإن لم يكن، هل هو «متوسط»؟</div>
+    <div class="tip">إذا لم تكن بياناتك جدولًا، انقر مربع الزاوية في الخلية مرتين حتى تنسخ الصيغة إلى كل السطور.</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="3" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 4 -->
+  <section class="panel level" data-level="4" aria-labelledby="l4">
+    <h2 id="l4"><span class="num">4</span> 🎨 لوّن الأرقام: التنسيق الشرطي</h2>
+    <ul>
+      <li><strong>الدقة (G):</strong> حدّد العمود ← الصفحة الرئيسية ← تنسيق شرطي ← <strong>أشرطة البيانات</strong>.</li>
+      <li><strong>النقاط (H):</strong> تنسيق شرطي ← <strong>تدرّجات الألوان</strong> (الأخضر للأعلى).</li>
+      <li><strong>متوسط الزمن (E):</strong> تنسيق شرطي ← <strong>مجموعات الأيقونات</strong> (الأسهم).</li>
+    </ul>
+    <div class="check">✅ انظر إلى ألوانك: في أي جولة كنت الأفضل؟ وفي أي مستوى تحتاج إلى تدريب؟</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="4" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 5 -->
+  <section class="panel level" data-level="5" aria-labelledby="l5">
+    <h2 id="l5"><span class="num">5</span> 📈 المخططات: احكِ قصة بياناتك</h2>
+    <div class="tw"><table>
+      <thead><tr><th>المخطط</th><th>ماذا تحدّد؟</th><th>السؤال الذي يجيب عنه</th></tr></thead>
+      <tbody>
+        <tr><td>📈 خطي</td><td>الجولة (A) والنقاط (H)</td><td>هل أتحسّن من جولة إلى أخرى؟</td></tr>
+        <tr><td>📊 عمودي</td><td>جدول المستويات في ورقة <code class="k">Dashboard</code></td><td>في أي مستوى أجمع أكثر النقاط؟</td></tr>
+        <tr><td>🥧 دائري</td><td>مجموع الصحيح ومجموع الخطأ</td><td>كم جزءًا من إجاباتي كان صحيحًا؟</td></tr>
+        <tr><td>✳️ مبعثر</td><td>متوسط الزمن (E) والدقة (G)</td><td>هل السرعة تخفّض دقتي؟</td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li>حدّد الأعمدة المطلوبة (استخدم <kbd>Ctrl</kbd> لتحديد عمودين متباعدين).</li>
+      <li>إدراج ← المخططات ← اختر النوع.</li>
+      <li>أضف عنوانًا واضحًا للمخطط، مثل: «نقاطي في كل جولة».</li>
+    </ol>
+    <div class="row"><button type="button" class="btn donebtn" data-done="5" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 6 -->
+  <section class="panel level" data-level="6" aria-labelledby="l6">
+    <h2 id="l6"><span class="num">6</span> 🧭 لوحة القيادة (Dashboard)</h2>
+    <p>لوحة القيادة صفحة واحدة تُظهر أهم الأرقام والمخططات معًا. في ورقة <code class="k">Dashboard</code> اكتب هذه الصيغ:</p>
+    <div class="tw"><table>
+      <thead><tr><th>الرقم الكبير</th><th>الصيغة</th></tr></thead>
+      <tbody>
+        <tr><td>عدد الجولات</td><td><code class="f">=COUNT(Data!A2:A41)</code></td></tr>
+        <tr><td>مجموع الإجابات الصحيحة</td><td><code class="f">=SUM(Data!C2:C41)</code></td></tr>
+        <tr><td>مجموع الأخطاء</td><td><code class="f">=SUM(Data!D2:D41)</code></td></tr>
+        <tr><td>أفضل نقاط في جولة</td><td><code class="f">=MAX(Data!H2:H41)</code></td></tr>
+        <tr><td>متوسط الدقة</td><td><code class="f">=AVERAGE(Data!G2:G41)</code></td></tr>
+        <tr><td>عدد جولات «صعب»</td><td><code class="f">=COUNTIF(Data!B2:B41,"صعب")</code></td></tr>
+        <tr><td>متوسط النقاط في «صعب»</td><td><code class="f">=IFERROR(AVERAGEIF(Data!B2:B41,"صعب",Data!H2:H41),0)</code></td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li>اجعل الأرقام كبيرة (حجم الخط 28) ولوّن خلفيتها: هذه «بطاقات» لوحة القيادة.</li>
+      <li>انقل مخططاتك إلى هذه الورقة: انقر المخطط ← <strong>نقل المخطط</strong> ← كائن في <code class="k">Dashboard</code>.</li>
+      <li><strong>مقسّم البيانات (Slicer):</strong> انقر داخل جدولك ← تصميم الجدول ← <strong>إدراج مقسّم طريقة العرض</strong> ← اختر «المستوى». الآن اضغط «صعب» وشاهد الجدول يتغيّر!</li>
+      <li><strong>خطوط المؤشرات (Sparklines):</strong> إدراج ← خطوط المؤشرات ← خط، لعمود النقاط.</li>
+      <li>أضف عنوانًا كبيرًا مع اسمك الأول ورمزًا تعبيريًا 🎮.</li>
+    </ol>
+    <div class="tip">في <strong>Google Sheets</strong>: البيانات ← <strong>إضافة أداة تقطيع</strong> بدل مقسّم البيانات، وإدراج ← <strong>مخطط</strong>. كل الصيغ هنا تعمل هناك أيضًا.</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="6" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ 7 -->
+  <section class="panel level" data-level="7" aria-labelledby="l7">
+    <h2 id="l7"><span class="num">7</span> 🚀 شارك لوحة قيادتك</h2>
+    <ol>
+      <li><strong>Excel:</strong> احفظ الملف في OneDrive ← مشاركة ← «أي شخص لديه الرابط يمكنه العرض» ← نسخ الرابط.</li>
+      <li><strong>Google Sheets:</strong> مشاركة ← «أي شخص لديه الرابط» ← عارض ← نسخ الرابط.</li>
+      <li>أضف الرابط إلى معرض الصف حتى يرى زملاؤك لوحتك.</li>
+    </ol>
+    <div class="row"><a class="btn primary" id="shareBtn" href="../studio/#share">➕ أضف رابطي إلى معرض الصف</a></div>
+    <div class="check">✍️ اكتب جملة واحدة في الملاحظة: ماذا اكتشفت من بياناتك؟ مثل: «أصبحت أسرع، لكن دقتي في المستوى الصعب أقل».</div>
+    <div class="row"><button type="button" class="btn donebtn" data-done="7" aria-pressed="false">⭐ أنهيت هذا المستوى</button></div>
+  </section>
+
+  <!-- ================================================================ bonus: quiz game -->
+  <section class="panel" id="quiz" aria-labelledby="qTitle">
+    <h2 id="qTitle">🏆 تحدّي المخططات (لعبة)</h2>
+    <p class="sub">اختر المخطط المناسب لكل سؤال. 7 إجابات صحيحة أو أكثر تمنحك وسام 🏆.</p>
+    <div id="quizList"></div>
+    <div class="row"><strong id="quizScore">النتيجة: 0 من 8</strong><button type="button" class="btn small" id="quizReset">🔄 العب مرة أخرى</button></div>
+  </section>
+
+  <!-- ================================================================ bonus: AI -->
+  <section class="panel" aria-labelledby="aiTitle">
+    <h2 id="aiTitle">🤖 تحديات إضافية مع الذكاء الاصطناعي</h2>
+    <h3>1. ابنِ لعبتك الخاصة التي تصنع بيانات</h3>
+    <p class="sub">انسخ الطلب، افتح Gemini واختر <strong>Canvas</strong>، ثم الصقه. غيّر موضوع اللعبة كما تحب. بعدها انسخ جدول لعبتك إلى Excel وابنِ له لوحة قيادة جديدة.</p>
+    <div class="prompt" id="promptGame">اصنع لعبة متصفح بسيطة في ملف HTML واحد عن الفضاء: اللاعب يجمع النجوم ويتجنّب الصخور لمدة 30 ثانية. في نهاية كل جولة أضف سطرًا إلى جدول فيه: رقم الجولة، عدد النجوم، عدد الاصطدامات، الوقت. أضف زرًا «نسخ الجدول» حتى ألصقه في Excel. اجعل الألوان مبهجة والنصوص بالعربية.</div>
+    <div class="row"><button type="button" class="btn small copyPrompt" data-for="promptGame">📋 نسخ الطلب</button><a class="btn small" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">افتح Gemini ↗</a></div>
+    <h3>2. اطلب شرحًا لصيغة</h3>
+    <div class="prompt" id="promptFormula">اشرح لي هذه الصيغة في Excel بالعربية البسيطة، كلمة بكلمة، ومع مثال: =C2*IF(B2="صعب",3,IF(B2="متوسط",2,1))-D2</div>
+    <div class="row"><button type="button" class="btn small copyPrompt" data-for="promptFormula">📋 نسخ الطلب</button><a class="btn small" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">افتح Copilot ↗</a></div>
+    <h3>3. اطلب رأيًا في لوحتك</h3>
+    <div class="prompt" id="promptReview">هذه أرقام لوحة القيادة الخاصة بي في لعبة حساب: عدد الجولات 10، متوسط الدقة 82%، أفضل نقاط 41، متوسط النقاط في المستوى الصعب 18. ماذا تعني هذه الأرقام؟ أعطني نصيحتين لأتحسّن، ومخططًا إضافيًا أضيفه إلى لوحتي.</div>
+    <div class="row"><button type="button" class="btn small copyPrompt" data-for="promptReview">📋 نسخ الطلب</button></div>
+    <div class="tip">⚠️ الذكاء الاصطناعي قد يخطئ. جرّب الصيغة بنفسك وتأكّد من النتيجة. لا تكتب معلومات شخصية في الطلب.</div>
+    <h3>4. تحدّي الصديقين</h3>
+    <p>ضع بياناتك وبيانات زميل في جدول واحد مع عمود «اللاعب». ثم استخدم <code class="f">=AVERAGEIF(J2:J41,"سارة",H2:H41)</code> لمقارنة متوسط النقاط، وارسم مخططًا عموديًا يقارن بينكما.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="fixTitle">
+    <h2 id="fixTitle">🛠️ هل حدث خطأ؟</h2>
+    <ul>
+      <li><code class="k">#DIV/0!</code> في الدقة: الجولة فيها صفر إجابات. استخدم <code class="f">=IFERROR(C2/(C2+D2),0)</code>.</li>
+      <li>الصيغة تظهر كنص: تأكّد أنها تبدأ بـ <code class="k">=</code> وأن تنسيق الخلية «عام» وليس «نص».</li>
+      <li>Excel يرفض الفاصلة <code class="k">,</code>؟ في بعض الأجهزة يُستخدم الفاصل المنقوط <code class="k">;</code> بدلها، مثل <code class="k">=IF(G2&gt;=0.9;"ممتاز";"جيد")</code>.</li>
+      <li>استخدم علامات الاقتباس الإنجليزية <code class="k">" "</code> حول الكلمات، وليس « ».</li>
+      <li>لا يوجد Excel على حاسوبك؟ استخدم <a href="https://excel.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Excel للويب</a> أو <a href="https://docs.google.com/spreadsheets/create" target="_blank" rel="noopener noreferrer">Google Sheets</a> وارفع ملف البداية إليه.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="wTitle">
+    <h2 id="wTitle">🔤 كلمات مهمة</h2>
+    <div class="tw"><table>
+      <thead><tr><th>بالعربية</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>جدول</td><td class="ltr">Table</td></tr><tr><td>صيغة</td><td class="ltr">Formula</td></tr>
+        <tr><td>مخطط</td><td class="ltr">Chart</td></tr><tr><td>تنسيق شرطي</td><td class="ltr">Conditional formatting</td></tr>
+        <tr><td>لوحة القيادة</td><td class="ltr">Dashboard</td></tr><tr><td>مقسّم البيانات</td><td class="ltr">Slicer</td></tr>
+        <tr><td>خط مؤشر</td><td class="ltr">Sparkline</td></tr><tr><td>متوسط</td><td class="ltr">Average</td></tr>
+        <tr><td>دقة</td><td class="ltr">Accuracy</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>صفحة صفّية. اللعبة والتقدّم والنتائج تبقى في متصفحك فقط ولا تُرسل إلى أي مكان.</footer>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>window.CLASSROOM_CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbzhE3qrCU0pCMTOwBQt4Agp4ho2HMBN5L8-UiFyK9n53Q-46b-HvBEfU7crK4obe-RR7A/exec" };</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const ROOT = location.pathname.replace(/excel\/?(index\.html)?$/, '');   // works with or without the trailing slash
+  $('navMain').href = ROOT;
+  $('navCreate').href = ROOT + 'create/#excel';
+  $('navGallery').href = ROOT + 'gallery/';
+  $('shareBtn').href = ROOT + 'studio/#share';
+  $('dlStarter').href = ROOT + 'excel/files/Dashboard_Mission_Starter_AR.xlsx';
+  $('dlExample').href = ROOT + 'excel/files/Dashboard_Mission_Example_AR.xlsx';
+
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
+  };
+  const toast = (text) => {
+    const t = $('toast'); t.textContent = text; t.hidden = false;
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, 4500);
+  };
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
+
+  // ---------------------------------------------------------------- progress, stars and badges
+  const MAX_ROUNDS = 40;   // the workbook formulas read rows 2 to 41
+  let done = new Set(store.get('excelMissionDone', []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 7));
+  let quizBest = Math.max(0, Math.min(8, Number(store.get('excelQuizBest', 0)) || 0));
+  function paintProgress() {
+    const n = done.size;
+    $('doneCount').textContent = n;
+    $('xp').textContent = n * 100 + quizBest * 10;
+    $('bar').querySelector('i').style.width = (n / 7 * 100) + '%';
+    $('bar').setAttribute('aria-valuenow', n);
+    $('badges').textContent = (n >= 3 ? '🥉' : '') + (n >= 5 ? '🥈' : '') + (n >= 7 ? '🥇' : '') + (quizBest >= 7 ? '🏆' : '');
+    for (const b of document.querySelectorAll('.donebtn')) {
+      const lv = Number(b.dataset.done);
+      b.setAttribute('aria-pressed', done.has(lv) ? 'true' : 'false');
+      b.textContent = done.has(lv) ? '🌟 أنهيت هذا المستوى' : '⭐ أنهيت هذا المستوى';
+      b.closest('.level').classList.toggle('done', done.has(lv));
+    }
+  }
+  function setDone(lv, on) {
+    if (on) done.add(lv); else done.delete(lv);
+    store.set('excelMissionDone', [...done].sort());
+    paintProgress();
+  }
+  for (const b of document.querySelectorAll('.donebtn')) {
+    b.addEventListener('click', () => {
+      const lv = Number(b.dataset.done);
+      const on = !done.has(lv);
+      setDone(lv, on);
+      if (on) toast(done.size === 7 ? '🥇 رائع! أنهيت كل المستويات!' : '⭐ +100 نقطة خبرة!');
+    });
+  }
+
+  // ---------------------------------------------------------------- the maths game
+  const params = new URLSearchParams(location.search);
+  const ROUND_SECONDS = Math.max(5, Math.min(60, Number(params.get('seconds')) || 30));
+  $('secs').textContent = ROUND_SECONDS;
+  const LEVELS = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  function makeQuestion(level) {
+    if (level === 'easy') {
+      let a = rnd(1, 20), b = rnd(1, 20);
+      if (Math.random() < 0.5) return { text: a + ' + ' + b, answer: a + b };
+      if (b > a) [a, b] = [b, a];
+      return { text: a + ' − ' + b, answer: a - b };
+    }
+    if (level === 'medium') {
+      const a = rnd(2, 12), b = rnd(2, 12);
+      if (Math.random() < 0.6) return { text: a + ' × ' + b, answer: a * b };
+      return { text: (a * b) + ' ÷ ' + a, answer: b };
+    }
+    if (Math.random() < 0.5) { const a = rnd(3, 12), b = rnd(3, 12), c = rnd(5, 50); return { text: a + ' × ' + b + ' + ' + c, answer: a * b + c }; }
+    const a = rnd(5, 25), b = rnd(5, 25), c = rnd(2, 9);
+    return { text: '(' + a + ' + ' + b + ') × ' + c, answer: (a + b) * c };
+  }
+  const toLatinDigits = (s) => String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+
+  let rounds = store.get('excelMissionRounds', []);
+  if (!Array.isArray(rounds)) rounds = [];
+  rounds = rounds.filter((r) => r && LEVELS[r.level] && Number.isFinite(r.correct) && Number.isFinite(r.wrong) && Number.isFinite(r.avg) && typeof r.time === 'string').slice(0, MAX_ROUNDS);
+  let level = 'easy';
+  let playing = null;   // { correct, wrong, times: [], q, shownAt, endAt, timer }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function stamp(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+
+  function paintRounds() {
+    const tb = $('roundsTable').querySelector('tbody'); tb.textContent = '';
+    rounds.forEach((r, i) => {
+      const tr = el('tr');
+      for (const v of [i + 1, LEVELS[r.level], r.correct, r.wrong, r.avg.toFixed(1), r.time]) tr.appendChild(el('td', null, String(v)));
+      tb.appendChild(tr);
+    });
+    $('roundCount').textContent = rounds.length;
+    $('roundInfo').textContent = rounds.length >= MAX_ROUNDS ? 'وصلت إلى ' + MAX_ROUNDS + ' جولة: هذا يكفي لـ Excel!' : 'الجولة رقم ' + (rounds.length + 1);
+    $('startBtn').disabled = !!playing || rounds.length >= MAX_ROUNDS;
+  }
+  function pickLevel(lv) {
+    if (playing) return;
+    level = lv;
+    for (const b of document.querySelectorAll('.levels button')) b.setAttribute('aria-pressed', b.dataset.level === lv ? 'true' : 'false');
+  }
+  for (const b of document.querySelectorAll('.levels button')) b.addEventListener('click', () => pickLevel(b.dataset.level));
+
+  function nextQuestion() {
+    playing.q = makeQuestion(level);
+    playing.shownAt = performance.now();
+    $('question').textContent = playing.q.text + ' = ?';
+    $('answer').value = '';
+    $('answer').focus();
+  }
+  function tick() {
+    const left = Math.max(0, playing.endAt - performance.now());
+    $('timer').textContent = '⏱️ ' + Math.ceil(left / 1000) + ' ث';
+    if (left <= 0) endRound();
+  }
+  function startRound() {
+    if (playing || rounds.length >= MAX_ROUNDS) return;
+    playing = { correct: 0, wrong: 0, times: [], endAt: performance.now() + ROUND_SECONDS * 1000 };
+    $('answer').disabled = false; $('answerBtn').disabled = false;
+    for (const b of document.querySelectorAll('.levels button')) b.disabled = true;
+    $('feedback').textContent = ''; $('live').textContent = 'صحيح: 0 · خطأ: 0';
+    paintRounds();
+    nextQuestion();
+    playing.timer = setInterval(tick, 100);
+    tick();
+  }
+  function endRound() {
+    clearInterval(playing.timer);
+    const p = playing; playing = null;
+    const answered = p.times.length;
+    const avg = answered ? p.times.reduce((a, b) => a + b, 0) / answered : 0;
+    rounds.push({ level, correct: p.correct, wrong: p.wrong, avg: Math.round(avg * 10) / 10, time: stamp(new Date()) });
+    store.set('excelMissionRounds', rounds);
+    $('answer').disabled = true; $('answerBtn').disabled = true;
+    for (const b of document.querySelectorAll('.levels button')) b.disabled = false;
+    $('question').textContent = '🎉';
+    $('timer').textContent = '⏱️ انتهت الجولة';
+    $('feedback').textContent = 'صحيح: ' + p.correct + ' · خطأ: ' + p.wrong;
+    paintRounds();
+    if (rounds.length >= 8 && !done.has(1)) { setDone(1, true); toast('⭐ أنهيت المستوى 1: لديك 8 جولات!'); }
+    else toast('تمت إضافة الجولة ' + rounds.length + ' إلى جدولك.');
+    $('startBtn').focus();
+  }
+  $('startBtn').addEventListener('click', startRound);
+  $('answerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!playing) return;
+    const raw = toLatinDigits($('answer').value).replace(/\s+/g, '').replace(/[−–]/g, '-');
+    if (!/^-?\d+$/.test(raw)) { $('feedback').textContent = 'اكتب رقمًا.'; return; }
+    playing.times.push((performance.now() - playing.shownAt) / 1000);
+    if (Number(raw) === playing.q.answer) { playing.correct++; $('feedback').textContent = '✔️ صحيح!'; }
+    else { playing.wrong++; $('feedback').textContent = '✖️ الجواب ' + playing.q.answer; }
+    $('live').textContent = 'صحيح: ' + playing.correct + ' · خطأ: ' + playing.wrong;
+    nextQuestion();
+  });
+
+  const rowsTsv = () => rounds.map((r, i) => [i + 1, LEVELS[r.level], r.correct, r.wrong, r.avg.toFixed(1), r.time].join('\t')).join('\n');
+  $('copyRounds').addEventListener('click', async () => {
+    if (!rounds.length) { toast('العب جولة واحدة على الأقل أولًا.'); return; }
+    toast((await copyText(rowsTsv())) ? '📋 نُسخت ' + rounds.length + ' جولة. في Excel انقر A2 في ورقة Data ثم Ctrl+V.' : 'لم ينجح النسخ التلقائي. حدّد الجدول وانسخه.');
+  });
+  $('csvRounds').addEventListener('click', () => {
+    if (!rounds.length) { toast('العب جولة واحدة على الأقل أولًا.'); return; }
+    const head = ['الجولة', 'المستوى', 'صحيح', 'خطأ', 'متوسط الزمن (ث)', 'الوقت'].join(',');
+    const body = rounds.map((r, i) => [i + 1, LEVELS[r.level], r.correct, r.wrong, r.avg.toFixed(1), r.time].join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['﻿' + head + '\r\n' + body + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'my-game-data.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  $('clearRounds').addEventListener('click', () => {
+    if (playing || !rounds.length) return;
+    if (!confirm('هل تريد مسح كل الجولات؟ لا يمكن التراجع.')) return;
+    rounds = []; store.set('excelMissionRounds', rounds); paintRounds();
+  });
+
+  // ---------------------------------------------------------------- formulas and prompts: click to copy
+  for (const c of document.querySelectorAll('code.f')) {
+    c.title = 'انقر للنسخ';
+    c.tabIndex = 0;
+    const go = async () => toast((await copyText(c.textContent)) ? '📋 نُسخت الصيغة: الصقها في الخلية.' : 'حدّد الصيغة وانسخها.');
+    c.addEventListener('click', go);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  for (const b of document.querySelectorAll('.copyPrompt')) {
+    b.addEventListener('click', async () => toast((await copyText($(b.dataset.for).textContent)) ? '📋 نُسخ الطلب. الصقه بـ Ctrl+V.' : 'حدّد النص وانسخه.'));
+  }
+
+  // ---------------------------------------------------------------- chart quiz
+  const CHARTS = ['📊 عمودي', '📈 خطي', '🥧 دائري', '✳️ مبعثر'];
+  const QUIZ = [
+    ['كيف تغيّرت نقاطي من الجولة 1 إلى الجولة 10؟', 1, 'الخطي يُظهر التغيّر عبر الزمن أو عبر الجولات.'],
+    ['في أي مستوى (سهل، متوسط، صعب) جمعت أكثر النقاط؟', 0, 'العمودي يقارن بين مجموعات منفصلة.'],
+    ['كم جزءًا من كل إجاباتي كان صحيحًا؟', 2, 'الدائري يُظهر أجزاء الكلّ الواحد.'],
+    ['هل اللاعب الأسرع أقلّ دقة؟', 3, 'المبعثر يبحث عن علاقة بين رقمين.'],
+    ['قارن عدد الطلاب في الصفوف الخمسة.', 0, 'عمودي: مقارنة بين صفوف منفصلة.'],
+    ['درجة الحرارة في كل يوم من أيام الأسبوع.', 1, 'خطي: قيمة تتغيّر مع الأيام.'],
+    ['كيف أقسّم يومي: نوم، مدرسة، لعب، واجبات؟', 2, 'دائري: أجزاء من 24 ساعة.'],
+    ['هل تزداد العلامة كلما زادت ساعات الدراسة؟', 3, 'مبعثر: علاقة بين الدراسة والعلامة.'],
+  ];
+  let quizAnswers = new Array(QUIZ.length).fill(null);
+  function paintQuiz() {
+    const host = $('quizList'); host.textContent = '';
+    QUIZ.forEach(([q, right, why], i) => {
+      const card = el('div', 'qcard'); card.dataset.q = i;
+      card.appendChild(el('p', null, (i + 1) + '. ' + q));
+      const opts = el('div', 'opts');
+      CHARTS.forEach((name, k) => {
+        const b = el('button', 'btn small', name); b.type = 'button'; b.dataset.k = k;
+        const chosen = quizAnswers[i];
+        if (chosen != null) { b.disabled = true; if (k === right) b.classList.add('right'); else if (k === chosen) b.classList.add('wrong'); }
+        b.addEventListener('click', () => { quizAnswers[i] = k; paintQuiz(); });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      if (quizAnswers[i] != null) card.appendChild(el('div', 'why', (quizAnswers[i] === right ? '✔️ ' : '✖️ ') + why));
+      host.appendChild(card);
+    });
+    const score = quizAnswers.filter((a, i) => a === QUIZ[i][1]).length;
+    const answered = quizAnswers.filter((a) => a != null).length;
+    $('quizScore').textContent = 'النتيجة: ' + score + ' من ' + QUIZ.length;
+    if (answered === QUIZ.length && score > quizBest) {
+      quizBest = score; store.set('excelQuizBest', quizBest); paintProgress();
+      if (score >= 7) toast('🏆 حصلت على وسام تحدّي المخططات!');
+    }
+  }
+  $('quizReset').addEventListener('click', () => { quizAnswers = new Array(QUIZ.length).fill(null); paintQuiz(); });
+
+  paintProgress();
+  paintRounds();
+  paintQuiz();
+})();
+</script>
+</body>
+</html>
