@@ -92,7 +92,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   <header>
     <div class="eyebrow">AI &amp; Machine Learning · Classroom Activity</div>
     <h1>Choose your computer number</h1>
-    <p class="lead">New here? Pick a free number, type your name and choose a password. Been here before? Click your name and type your password. Your own Canva design opens, and no Canva sign-in is needed.</p>
+    <p class="lead" id="leadText">New here? Pick a free number, type your name and choose a password. Been here before? Click your name and type your password. Your own Canva design opens, and no Canva sign-in is needed.</p>
     <nav aria-label="More activities" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
       <a class="btn primary" id="navStudio" href="#">🌐 Build a website (Canva Code)</a>
       <a class="btn" id="navNext" href="#">🚀 Take my design further</a>
@@ -133,7 +133,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
       <a id="createBtn" class="btn" href="#">Make an app, game or video with AI</a>
     </div>
     <p class="sub">Your design opens with no sign-in. For your website, Canva asks you to sign in once with Google (free). Your design and your website are both saved under your computer number, and your teacher sees them together.</p>
-    <p class="sub">Someone else on this computer? Click a free number in the grid below, or click your own name and type your password.</p>
+    <p class="sub" id="otherHere">Someone else on this computer? Click a free number in the grid below, or click your own name and type your password.</p>
     <div id="pwBox" class="pwbox" hidden>
       <p id="pwText"></p>
       <button type="button" id="pwBtn" class="btn"></button>
@@ -159,10 +159,10 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
 
   <section id="board" aria-labelledby="boardTitle">
     <div class="bar"><h2 id="boardTitle">Student computers</h2><span id="count" class="sub">Loading…</span></div>
-    <div class="legend" aria-hidden="true"><span><i></i>Free: click to take it</span><span><i class="t"></i>Has a name: click your name and type your password</span><span><i class="m"></i>Yours</span></div>
+    <div class="legend" aria-hidden="true"><span><i></i>Free: click to take it</span><span><i class="t"></i><span id="legendTaken">Has a name: click your name and type your password</span></span><span><i class="m"></i>Yours</span></div>
     <nav id="grid" class="grid" aria-label="Choose your computer number"></nav>
     <p id="updated" class="sub" aria-live="off"></p>
-    <p class="sub"><strong>Were you here before?</strong> Find your name in the grid, click it and type your password to open your design again.</p>
+    <p class="sub"><strong>Were you here before?</strong> <span id="hereBefore">Find your name in the grid, click it and type your password to open your design again.</span></p>
   </section>
 
   <footer>Only use the number you chose. Your teacher can see who picked which number.</footer>
@@ -268,7 +268,9 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   let dialogMode = 'claim'; // 'claim' | 'recover' | 'rename'
   let dialogSeat = 0;
   let busy = false;
-  let forcedPw = false;   // the "choose your password" window opened by the page itself cannot be closed until a password is saved
+  let forcedPw = false;
+  let passwordsOn = true;   // the teacher's switch, read from the class server with the list of numbers
+  const needsPassword = (mode) => mode === 'setpw' || (mode !== 'rename' && passwordsOn);   // the "choose your password" window opened by the page itself cannot be closed until a password is saved
 
   // ---- notice ----
   const MESSAGES = {
@@ -330,13 +332,28 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
       t.disabled = false;   // every number is always clickable, whatever this browser did before or whether the list loaded
       t.querySelector('.who').textContent = isMine ? mine.name : taken ? s.name : '';
       t.setAttribute('aria-label', isMine ? `Computer ${n}, yours (${mine.name})`
-        : taken ? `Computer ${n}, ${s.name}${s.protected ? ', protected by a password' : ''}. Click your name and type your password.`
+        : taken ? `Computer ${n}, ${s.name}${s.protected ? ', protected by a password' : ''}. ${passwordsOn ? 'Click your name and type your password.' : 'Click your name to open your design.'}`
         : known ? `Computer ${n}, free. Click to take it.` : `Computer ${n}`);
     }
     $('count').textContent = statusLoaded ? `${free} free · ${SEATS - free} taken` : 'Loading…';
   }
 
+  const TEXTS = {
+    on: ['New here? Pick a free number, type your name and choose a password. Been here before? Click your name and type your password. Your own Canva design opens, and no Canva sign-in is needed.',
+      'Has a name: click your name and type your password', 'Find your name in the grid, click it and type your password to open your design again.',
+      'Someone else on this computer? Click a free number in the grid below, or click your own name and type your password.'],
+    off: ['New here? Pick a free number and type your name. Been here before? Click your name. Your own Canva design opens, and no Canva sign-in is needed.',
+      'Has a name: click your name to open your design', 'Find your name in the grid and click it to open your design again.',
+      'Someone else on this computer? Just click your own name (or a free number) in the grid below.'],
+  };
+  function applyMode() {
+    const t = TEXTS[passwordsOn ? 'on' : 'off'];
+    ['leadText', 'legendTaken', 'hereBefore', 'otherHere'].forEach((id, i) => { $(id).textContent = t[i]; });
+    paintPw();
+  }
   function applyStatus(st) {
+    passwordsOn = st.passwords !== false;   // an older server sends nothing: it always asked for passwords
+    applyMode();
     seatInfo = {};
     for (const s of st.seats) seatInfo[s.seat] = s;
     statusLoaded = true;
@@ -377,7 +394,8 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   }
   function paintPw() {
     if (!mine) return;
-    $('pwBox').hidden = false;
+    $('pwBox').hidden = !passwordsOn;
+    if (!passwordsOn) return;
     $('pwBox').className = 'pwbox' + (mine.protected ? ' ok' : '');
     $('pwText').textContent = mine.protected
       ? '🔒 Your design is protected by your password. You need it to open your design on another computer.'
@@ -428,12 +446,12 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
     $('dlgSubmit').textContent = submitLabel();
     const owner = (seatInfo[seat] || {}).name || 'someone';
     $('dlgHelp').textContent = mode === 'reopen'
-      ? `Computer ${seat} belongs to ${owner}. If it is you, type your password and you go straight back into your design.`
+      ? (passwordsOn ? `Computer ${seat} belongs to ${owner}. If it is you, type your password and you go straight back into your design.` : `Computer ${seat} belongs to ${owner}. Is that you? If yes, you go straight back into your design.`)
       : mode === 'rename' ? 'Type the name you want to show next to your number.'
       : mode === 'setpw' ? (forcedPw ? 'Your number needs a password now. Choose one: you need it to open your design on another computer. Do not tell anyone.' : 'Choose a password. You need it to open your design on another computer. Do not tell anyone.')
-      : 'Type your first name. It will be shown to the class next to your number. Then choose a password.';
+      : 'Type your first name. It will be shown to the class next to your number.' + (passwordsOn ? ' Then choose a password.' : '');
     const needsName = mode === 'claim' || mode === 'rename';
-    const needsPass = mode !== 'rename';
+    const needsPass = needsPassword(mode);
     for (const id of ['passLabel', 'passInput', 'passShowLabel', 'passHelp']) $(id).hidden = !needsPass;
     $('passInput').required = needsPass;
     $('passInput').value = ''; $('passInput').type = 'password'; $('passShow').checked = false;
@@ -450,7 +468,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   $('passShow').addEventListener('change', () => { $('passInput').type = $('passShow').checked ? 'text' : 'password'; });
   dlg.addEventListener('cancel', (e) => { if (busy || forcedPw) e.preventDefault(); });
 
-  function submitLabel() { return dialogMode === 'rename' ? 'Save name' : dialogMode === 'setpw' ? 'Save my password' : 'Open my design'; }
+  function submitLabel() { return dialogMode === 'rename' ? 'Save name' : dialogMode === 'setpw' ? 'Save my password' : dialogMode === 'reopen' && !passwordsOn ? 'Yes, that is me. Open my design' : 'Open my design'; }
   function waitingLabel() { $('dlgSubmit').textContent = 'Waiting in line…'; }
 
   function setBusy(on) {
@@ -468,7 +486,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
     const name = $('nameInput').value.trim();
     const password = $('passInput').value.trim();
     if (!name && (dialogMode === 'claim' || dialogMode === 'rename')) { $('dlgErr').textContent = MESSAGES.bad_name; return; }
-    if (dialogMode !== 'rename' && Array.from(password).length < 4) { $('dlgErr').textContent = MESSAGES.bad_password; $('passInput').focus(); return; }
+    if (needsPassword(dialogMode) && Array.from(password).length < 4) { $('dlgErr').textContent = MESSAGES.bad_password; $('passInput').focus(); return; }
 
     if (dialogMode === 'rename') {
       setBusy(true);
@@ -511,7 +529,8 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
 
     setBusy(true);
     const seat = dialogSeat;
-    const request = dialogMode === 'reopen' ? { action: 'reopen', seat, token, password } : { action: 'claim', seat, name, token, password };
+    const request = dialogMode === 'reopen' ? { action: 'reopen', seat, token } : { action: 'claim', seat, name, token };
+    if (needsPassword(dialogMode)) request.password = password;   // only then is it a POST
     const res = await callRetry(request, 4, waitingLabel);
     setBusy(false);
 
@@ -553,7 +572,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   function onTile(n) {
     if (mine && mine.seat === n) { $('mine').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const s = seatInfo[n];
-    if (s && s.taken && !s.protected) {
+    if (passwordsOn && s && s.taken && !s.protected) {
       say('', `Computer ${n} (${s.name}) has no password yet, so it can only be opened on the computer it was made on. If it is yours and you cannot get in, ask your teacher.`);
       return;
     }
@@ -590,7 +609,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
     if (st.ok) applyStatus(st);
     if (res.ok && res.has) {
       setMine(res);
-      if (!mine.protected) openDialog('setpw', mine.seat, true);   // a number taken before passwords existed: ask for one now
+      if (st.ok && passwordsOn && !mine.protected) openDialog('setpw', mine.seat, true);   // a number taken before passwords existed: ask for one now
       if (!st.ok) refresh();
       return;
     }
