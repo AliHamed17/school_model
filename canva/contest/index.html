@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Project Contest | AI Classroom</title>
+<meta name="description" content="Present the project you built with Canva, Base44 or Lovable, vote for your classmates, and see who wins.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--ink:#152432;--sub:#566575;--border:#dbe3ea;--bg:#f5f8fb;--accent:#086fa9;--accent-ink:#fff;--gold:#d4a017;--gold-bg:#fff4cc;--ok-bg:#e9f8ef;--ok-border:#9fd8b4;--warn-bg:#fff6e5;--warn-border:#f0d49a;--bad-bg:#fdecec;--bad-border:#f0b4b4;--night:#0d1b2a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1140px;margin:0 auto;padding:clamp(14px,3vw,32px) 16px 70px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #0b78b1;outline-offset:2px}
+.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3;text-align:center}
+.btn:hover{border-color:#9db3c4}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.gold{background:linear-gradient(180deg,#ffd76a,#e8b21c);border-color:#c99a12;color:#2b1d00}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.big{font-size:18px;padding:13px 22px;border-radius:12px}
+.btn.danger{color:#a11a1a;border-color:var(--bad-border)}
+.sub{color:var(--sub);font-size:13px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:clamp(22px,4vw,40px) clamp(16px,3vw,36px);color:#fff;text-align:center;
+  background:radial-gradient(circle at 12% 18%,#ffffff22 0 60px,transparent 61px),radial-gradient(circle at 88% 80%,#ffffff1a 0 90px,transparent 91px),linear-gradient(135deg,#0b3d63 0%,#086fa9 45%,#6d28d9 100%)}
+.hero .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#ffd76a;font-weight:800}
+.hero h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.03em;margin:6px 0 8px;line-height:1.1}
+.hero .lead{font-size:clamp(15px,2vw,18px);margin:0 auto;max-width:720px;color:#eaf4ff}
+.trail{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.trail li{background:#ffffff1f;border:1px solid #ffffff40;border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px}
+.trail li.now{background:#ffd76a;color:#2b1d00;border-color:#ffd76a}
+nav.top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
+nav.top .btn{background:#ffffff1a;color:#fff;border-color:#ffffff55}
+nav.top .btn:hover{background:#ffffff33}
+.banner{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+.banner .ic{font-size:28px}
+.banner strong{display:block;font-size:17px}
+.banner.open{background:var(--ok-bg);border-color:var(--ok-border)}
+.banner.closed{background:var(--warn-bg);border-color:var(--warn-border)}
+.banner.winners{background:var(--gold-bg);border-color:var(--gold)}
+.notice{margin:14px 0 0;padding:12px 16px;border-radius:12px;border:1px solid var(--warn-border);background:var(--warn-bg)}
+.notice.bad{background:var(--bad-bg);border-color:var(--bad-border)}
+.notice.ok{background:var(--ok-bg);border-color:var(--ok-border)}
+.notice p{margin:0}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;padding:6px;background:#fff;border:1px solid var(--border);border-radius:16px}
+.tabs [role=tab]{flex:1 1 150px;font:inherit;font-weight:750;font-size:16px;border:0;border-radius:11px;background:transparent;color:var(--ink);padding:11px 12px;cursor:pointer}
+.tabs [role=tab]:hover{background:#eef4f9}
+.tabs [role=tab][aria-selected=true]{background:var(--accent);color:#fff}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 8px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+.stack{display:grid;gap:16px}
+/* enter */
+.who{font-weight:750;margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who .pill{background:#e7f5fd;color:var(--accent);border-radius:99px;padding:3px 12px;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
+.tool{font:inherit;text-align:left;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;gap:2px}
+.tool .ic{font-size:26px;line-height:1}
+.tool b{font-size:17px}
+.tool small{color:var(--sub)}
+.tool[aria-checked=true]{border-color:var(--accent);background:#eef8fe;box-shadow:0 0 0 3px #086fa922}
+.tip{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#f3f0ff;border:1px solid #d9cffc;font-size:15px}
+label.f{display:block;font-weight:700;margin:12px 0 0}
+label.f small{display:block;font-weight:500;color:var(--sub)}
+input[type=url],input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;margin-top:5px;border:1px solid #b9c7d3;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}
+.linkrow{display:flex;gap:8px;align-items:stretch}
+.linkrow input{flex:1}
+.linkrow .btn{margin-top:5px;white-space:nowrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+#msg{margin-top:12px}
+#msg:empty{display:none}
+.script{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.script li{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#fbfdff}
+.script li strong{display:block;font-size:14px;color:var(--accent)}
+.script li small{display:block;color:var(--sub)}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.mini-timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.mini-timer .digits{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;min-width:90px}
+/* project cards */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.myvotes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.myvotes span{background:#fff;border:1px dashed #b9c7d3;border-radius:12px;padding:6px 12px;font-size:14px}
+.myvotes span.set{border-style:solid;border-color:var(--gold);background:var(--gold-bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pc{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc.me{border-color:var(--gold);box-shadow:0 0 0 3px #d4a01722}
+.pc .head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{display:inline-flex;gap:5px;align-items:center;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px}
+.t-canva{background:#7d2ae8}.t-base44{background:#c2410c}.t-lovable{background:#be185d}.t-other{background:#0f766e}
+.num{color:var(--sub);font-size:12px;font-weight:700}
+.pc .t{font-size:19px;font-weight:780;letter-spacing:-.01em;overflow-wrap:anywhere;margin:0}
+.pc .by{color:var(--sub);font-size:14px;margin:0}
+.pc .pitch{margin:0;font-size:15px;overflow-wrap:anywhere}
+.pc details{font-size:14px;color:var(--sub)}
+.pc summary{cursor:pointer;font-weight:600}
+.pc details p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.pc .open{align-self:flex-start}
+.votes{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px dashed var(--border)}
+.vbtn{font:inherit;font-size:14px;font-weight:750;border:2px solid var(--border);background:#fff;border-radius:99px;padding:6px 11px;cursor:pointer}
+.vbtn:hover:not(:disabled){border-color:var(--gold)}
+.vbtn[aria-pressed=true]{background:var(--gold-bg);border-color:var(--gold)}
+.vbtn:disabled{opacity:.5;cursor:not-allowed}
+.mine-tag{margin:auto 0 0;font-weight:750;color:#8a6500}
+.empty{background:#fff;border:1px dashed var(--border);border-radius:16px;padding:32px 20px;text-align:center;color:var(--sub);grid-column:1/-1}
+/* stage */
+.stage{background:radial-gradient(circle at 50% 0,#1e3a5f 0,var(--night) 70%);color:#fff;border-radius:22px;padding:clamp(14px,2.5vw,26px)}
+.stage .sub{color:#b8c7d9}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stage-top strong{font-size:18px}
+.stage .btn{background:#ffffff14;color:#fff;border-color:#ffffff44}
+.stage .btn:hover{background:#ffffff26}
+.stage .btn.gold{background:linear-gradient(180deg,#ffd76a,#e8b21c);color:#2b1d00;border-color:#c99a12}
+.stage-grid{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:20px;align-items:start}
+.wheel-wrap{display:grid;justify-items:center;gap:12px;position:relative}
+.wheel-box{position:relative;width:min(100%,420px);aspect-ratio:1}
+#wheel{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:34px;line-height:1;filter:drop-shadow(0 2px 2px #0008);color:#ffd76a}
+.spot{background:#ffffff0d;border:1px solid #ffffff2a;border-radius:18px;padding:20px;min-height:320px}
+.spot-empty{display:grid;place-items:center;min-height:280px;text-align:center;color:#b8c7d9;font-size:18px}
+.spot h2{font-size:clamp(26px,3.6vw,40px);margin:10px 0 4px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.spot .by{font-size:20px;margin:0 0 6px;color:#ffd76a;font-weight:750}
+.spot .pitch{font-size:18px;margin:0 0 14px;color:#e6eef7;overflow-wrap:anywhere}
+.spot .done-tag{display:inline-block;margin-left:8px;background:#22c55e;color:#06210f;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;vertical-align:middle}
+.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0;padding:12px 14px;border-radius:14px;background:#00000033}
+.timer .digits{font-size:clamp(48px,7vw,76px);font-weight:850;font-variant-numeric:tabular-nums;line-height:1;min-width:150px}
+.timer.warn .digits{color:#fbbf24}
+.timer.over .digits{color:#f87171;animation:pulse .8s ease-in-out infinite}
+.timer .tlabel{font-weight:800;color:#f87171}
+.timer .lens{display:flex;gap:6px;flex-wrap:wrap}
+.timer .lens button[aria-pressed=true]{background:#ffd76a;color:#2b1d00;border-color:#ffd76a}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.score{margin-top:12px;background:#ffffff0d;border-radius:12px;padding:8px 12px}
+.score summary{cursor:pointer;font-weight:750}
+.crit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff1a}
+.crit:last-child{border-bottom:0}
+.stars button{font:inherit;font-size:22px;line-height:1;background:none;border:0;color:#5b6b7f;cursor:pointer;padding:2px}
+.stars button[aria-pressed=true]{color:#ffd76a}
+.lineup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lineup button{font:inherit;font-size:14px;font-weight:700;border-radius:99px;border:1px solid #ffffff44;background:#ffffff12;color:#fff;padding:6px 12px;cursor:pointer}
+.lineup button.done{background:#22c55e33;border-color:#22c55e;color:#c9f7d8}
+.lineup button.now{background:#ffd76a;color:#2b1d00;border-color:#ffd76a}
+.stage details.teacher{margin-top:16px}
+.stage details.teacher summary{cursor:pointer;font-weight:750}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #ffffff22;padding:6px 8px;text-align:left}
+#panel-stage:fullscreen{background:var(--night);padding:16px;overflow:auto}
+#panel-stage:fullscreen .stage{min-height:calc(100vh - 32px)}
+/* winners */
+.secret{text-align:center;padding:40px 20px;background:#fff;border:1px dashed var(--gold);border-radius:18px}
+.secret .big{font-size:56px;line-height:1}
+.ceremony{background:radial-gradient(circle at 50% 0,#3b2a00 0,#140f00 75%);color:#fff;border-radius:22px;padding:clamp(16px,3vw,30px);text-align:center}
+.ceremony h2{font-size:clamp(26px,4vw,40px);margin:0 0 4px;color:#ffd76a}
+.drum{font-size:80px;line-height:1.1;margin:18px 0;animation:shake .25s linear infinite}
+.drum .count{display:block;font-size:42px;font-weight:850;color:#ffd76a}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,18px);min-height:250px;margin:16px 0 18px}
+.place{flex:1 1 0;max-width:240px;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.place.show{opacity:1;transform:none}
+.place .who2{font-weight:800;font-size:clamp(15px,2vw,20px);overflow-wrap:anywhere}
+.place .proj{font-size:14px;color:#f3e3b0;overflow-wrap:anywhere}
+.place .vt{font-size:13px;color:#d8c58f}
+.block{margin-top:8px;border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:44px;color:#2b1d00;font-weight:900}
+.p1 .block{height:170px;background:linear-gradient(180deg,#ffe27a,#d4a017)}
+.p2 .block{height:125px;background:linear-gradient(180deg,#f1f5f9,#a7b3c2)}
+.p3 .block{height:95px;background:linear-gradient(180deg,#f6c89a,#b8763d)}
+.nov{color:#d8c58f;padding:40px 0}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;text-align:left}
+.award{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.award h3{font-size:16px;margin:0 0 6px}
+.award ol{margin:0;padding-left:0;list-style:none;display:grid;gap:3px;font-size:14px}
+.certs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#certCanvas{width:100%;max-width:640px;border-radius:10px;border:1px solid var(--border);margin-top:12px}
+/* toast + confetti */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:0 8px 30px #0004;z-index:20;max-width:calc(100% - 32px)}
+#toast.bad{background:#a11a1a}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
+@media (max-width:820px){.stage-grid,.split{grid-template-columns:1fr}.timer .digits{min-width:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">AI &amp; Machine Learning · Class Contest</div>
+    <h1>🏆 AI Project Contest</h1>
+    <p class="lead">Show the class what you built with Canva, Base44 or Lovable. Enter your project, present it in 2 minutes, and vote for your favourites.</p>
+    <ol class="trail" id="trail"><li data-s="enter">1 ✍️ Enter</li><li data-s="present">2 🎤 Present</li><li data-s="vote">3 🗳️ Vote</li><li data-s="win">4 🏆 Winners</li></ol>
+    <nav class="top" aria-label="Other pages"><a class="btn small" id="navMain" href="#">← My number</a><a class="btn small" id="navCreate" href="#">🧰 Make with AI</a><a class="btn small" id="navGallery" href="#">Class gallery</a></nav>
+  </header>
+
+  <div class="banner" id="banner" role="status"><span class="ic" id="bannerIc">⏳</span><div><strong id="bannerTitle">Loading the contest…</strong><span class="sub" id="bannerText"></span></div></div>
+  <div id="note" class="notice bad" hidden><p id="noteText"></p></div>
+
+  <div class="tabs" role="tablist" aria-label="Contest">
+    <button type="button" role="tab" id="tab-enter" aria-controls="panel-enter" aria-selected="true">✍️ Enter my project</button>
+    <button type="button" role="tab" id="tab-vote" aria-controls="panel-vote" aria-selected="false" tabindex="-1">🗳️ Vote</button>
+    <button type="button" role="tab" id="tab-stage" aria-controls="panel-stage" aria-selected="false" tabindex="-1">🎤 Stage</button>
+    <button type="button" role="tab" id="tab-winners" aria-controls="panel-winners" aria-selected="false" tabindex="-1">🏆 Winners</button>
+  </div>
+
+  <!-- ===================================================== ENTER -->
+  <section id="panel-enter" role="tabpanel" aria-labelledby="tab-enter">
+    <div id="gate" class="card" hidden>
+      <h2>First, get your computer number</h2>
+      <p id="gateText">Choose your computer number on the main page, then come back here to enter the contest.</p>
+      <a class="btn primary" id="gateBtn" href="#">Go to my number →</a>
+    </div>
+    <div id="enterBox" class="stack" hidden>
+      <div class="card">
+        <p class="who"><span class="pill" id="whoSeat"></span><span id="whoName" dir="auto"></span></p>
+        <div id="hiddenNote" class="notice" hidden><p>Your teacher has taken your project out of the contest for now. Ask your teacher why.</p></div>
+        <div id="overNote" class="notice" hidden><p>The contest is over and the winners are out. Open the 🏆 Winners tab for your certificate.</p></div>
+        <h2>1. What did you build it with?</h2>
+        <div class="tools" role="radiogroup" aria-label="The tool you used" id="tools">
+          <button type="button" role="radio" class="tool" data-tool="canva" aria-checked="false"><span class="ic">🎨</span><b>Canva</b><small>design, poster, website</small></button>
+          <button type="button" role="radio" class="tool" data-tool="base44" aria-checked="false"><span class="ic">🧩</span><b>Base44</b><small>an app made with AI</small></button>
+          <button type="button" role="radio" class="tool" data-tool="lovable" aria-checked="false"><span class="ic">💜</span><b>Lovable</b><small>a website or app</small></button>
+          <button type="button" role="radio" class="tool" data-tool="other" aria-checked="false"><span class="ic">✨</span><b>Other AI tool</b><small>Gemini, v0, Scratch…</small></button>
+        </div>
+        <p class="tip" id="toolTip">Pick your tool above to see how to get the right link.</p>
+        <form id="form" novalidate>
+          <h2>2. Your project</h2>
+          <label class="f" for="url">Project link<small>The published link, starting with https://</small></label>
+          <div class="linkrow"><input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://my-project.lovable.app" maxlength="300"><button type="button" class="btn" id="testLink">Test it ↗</button></div>
+          <label class="f" for="title">Project title</label>
+          <input id="title" type="text" maxlength="60" placeholder="Space Quiz" dir="auto">
+          <label class="f" for="pitch">One-line pitch<small>Finish the sentence: "My project helps ___ to ___."</small></label>
+          <input id="pitch" type="text" maxlength="160" placeholder="My project helps students learn the planets with a fun quiz." dir="auto">
+          <label class="f" for="prompt">The prompt that worked best</label>
+          <textarea id="prompt" maxlength="600" placeholder="Build a colourful quiz about the planets with 5 questions and a score at the end…" dir="auto"></textarea>
+          <label class="f" for="fix">What the AI got wrong, and how you fixed it</label>
+          <textarea id="fix" maxlength="300" placeholder="The score did not show, so I asked: “Show the score after the last question.”" dir="auto"></textarea>
+          <div class="actions"><button type="submit" class="btn primary big" id="saveBtn">🚀 Enter the contest</button></div>
+          <div id="msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div id="myEntry" class="card" hidden>
+        <h2>You're in! 🎉 Get ready to present</h2>
+        <div class="split">
+          <div>
+            <h3>🎤 Your 2-minute pitch</h3>
+            <ol class="script" id="script"></ol>
+            <div class="actions"><button type="button" class="btn" id="copyScript">📋 Copy my pitch</button></div>
+          </div>
+          <div class="stack">
+            <div>
+              <h3>How the class sees it</h3>
+              <div id="preview"></div>
+            </div>
+            <div class="card">
+              <h3>⏱️ Practice timer</h3>
+              <p class="sub">Say your pitch out loud. Try to finish before 2:00.</p>
+              <div class="mini-timer" id="pTimer"><span class="digits" id="pDigits">2:00</span><button type="button" class="btn" id="pStart">▶ Start</button><button type="button" class="btn small" id="pReset">Reset</button></div>
+            </div>
+            <details><summary class="sub">Take my project out of the contest</summary><p class="sub">Your project leaves the contest and its votes stop counting. You can enter again later.</p><button type="button" class="btn small danger" id="withdrawBtn">Withdraw my project</button></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== VOTE -->
+  <section id="panel-vote" role="tabpanel" aria-labelledby="tab-vote" hidden>
+    <div class="card" style="margin-bottom:14px">
+      <h2>🗳️ You have 3 votes</h2>
+      <p style="margin:0">🎨 <b>Best design</b> · 💡 <b>Best idea</b> · ⚙️ <b>Works best</b>. One of each, never for your own project. Open a project first, then vote. You can change your mind until voting closes.</p>
+    </div>
+    <div class="myvotes" id="myVotes" aria-live="polite"></div>
+    <div class="bar"><strong id="voteCount">Loading…</strong><div class="filters" id="filters" role="group" aria-label="Show projects made with"></div></div>
+    <div class="grid" id="voteGrid"></div>
+  </section>
+
+  <!-- ===================================================== STAGE -->
+  <section id="panel-stage" role="tabpanel" aria-labelledby="tab-stage" hidden>
+    <div class="stage">
+      <div class="stage-top">
+        <strong id="progress">0 of 0 presented</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" id="soundBtn" aria-pressed="true">🔔 Sound on</button><button type="button" class="btn small" id="fullBtn">⛶ Full screen</button></div>
+      </div>
+      <div class="stage-grid">
+        <div class="wheel-wrap">
+          <div class="wheel-box"><canvas id="wheel" width="420" height="420" role="img" aria-label="Wheel with the names still to present"></canvas><div class="pointer" aria-hidden="true">▼</div></div>
+          <button type="button" class="btn gold big" id="spinBtn">🎡 Spin: who presents next?</button>
+          <p class="sub" id="wheelNote" aria-live="polite"></p>
+        </div>
+        <div class="spot" id="spot">
+          <div class="spot-empty" id="spotEmpty">Spin the wheel, or click a name in the line-up below. 🎤</div>
+          <div id="spotCard" hidden>
+            <span class="badge" id="spotTool"></span> <span class="sub" id="spotSeat"></span>
+            <h2 id="spotTitle" dir="auto"></h2>
+            <p class="by" id="spotBy" dir="auto"></p>
+            <p class="pitch" id="spotPitch" dir="auto"></p>
+            <a class="btn gold" id="spotOpen" target="_blank" rel="noopener noreferrer" href="#">Open the project ↗</a>
+            <div class="timer" id="timer">
+              <span class="digits" id="tDigits">2:00</span>
+              <div>
+                <div class="lens" id="lens"><button type="button" class="btn small" data-sec="60">1 min</button><button type="button" class="btn small" data-sec="120">2 min</button><button type="button" class="btn small" data-sec="180">3 min</button></div>
+                <div style="display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="tStart">▶ Start</button><button type="button" class="btn small" id="tReset">Reset</button><span class="tlabel" id="tLabel" aria-live="assertive"></span></div>
+              </div>
+            </div>
+            <button type="button" class="btn gold big" id="doneBtn">👏 Done! Applause</button>
+            <details class="score" id="scoreBox"><summary>📝 Teacher scorecard (saved only on this computer)</summary><div id="crits"></div></details>
+          </div>
+        </div>
+      </div>
+      <h3 style="margin-top:18px">Line-up</h3>
+      <div class="lineup" id="lineup"></div>
+      <details class="teacher"><summary>📊 Teacher scores and tools</summary>
+        <table class="tbl" id="scoreTable"></table>
+        <div class="actions"><button type="button" class="btn small" id="csvBtn">⬇ Download scores (CSV)</button><button type="button" class="btn small" id="resetStage">↺ Start the line-up again</button></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================================================== WINNERS -->
+  <section id="panel-winners" role="tabpanel" aria-labelledby="tab-winners" hidden>
+    <div class="secret" id="secret">
+      <div class="big">🤫</div>
+      <h2>The winners are a secret</h2>
+      <p style="margin:0">Your teacher reveals them after the presentations. <span id="voterCount"></span></p>
+    </div>
+    <div id="ceremony" class="ceremony" hidden>
+      <h2 id="awardTitle">🏆 And the winners are…</h2>
+      <p class="sub" style="color:#d8c58f;margin:0" id="awardSub">Click the button to reveal each award.</p>
+      <div class="drum" id="drum" hidden>🥁<span class="count" id="drumCount">3</span></div>
+      <div class="podium" id="podium" aria-live="polite"></div>
+      <div class="actions" style="justify-content:center"><button type="button" class="btn gold big" id="revealBtn">🥁 Reveal: 🎨 Best design</button><button type="button" class="btn" id="allBtn">Show all awards</button></div>
+      <div class="awards" id="awards"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>🎓 Certificates</h2>
+      <p style="margin:0" id="certIntro">Everyone who entered gets a certificate. Awards are added once the winners are out.</p>
+      <div class="certs" id="certs"></div>
+      <p id="certMsg" role="status" class="sub"></p>
+      <canvas id="certCanvas" width="1600" height="1130" hidden></canvas>
+    </div>
+  </section>
+
+  <footer>Projects are made by students with free AI tools and hosted by those tools. The AI can make mistakes. Your teacher can hide any project.</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>window.CLASSROOM_CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbzhE3qrCU0pCMTOwBQt4Agp4ho2HMBN5L8-UiFyK9n53Q-46b-HvBEfU7crK4obe-RR7A/exec" };</script>
+<script>
+(() => {
+  'use strict';
+  const CFG = window.CLASSROOM_CONFIG || {};
+  const API = String(CFG.API_URL || '').trim();
+  const configured =
+    /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec$/.test(API) ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(API);
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const Q = new URLSearchParams(location.search);
+  const FAST = Q.get('fast') === '1';                                               // tests: short animations
+  const TIMER_DEFAULT = Math.max(1, Math.min(600, parseInt(Q.get('timer'), 10) || 120));
+  const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ROOT = location.pathname.replace(/contest\/?(index\.html)?$/, '');
+  $('navMain').href = ROOT; $('gateBtn').href = ROOT;
+  $('navCreate').href = ROOT + 'create/';
+  $('navGallery').href = ROOT + 'gallery/';
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
+  };
+  let token = null;
+  try { token = localStorage.getItem('canvaSeatToken'); } catch (_) {}
+
+  async function request(post, params) {
+    const url = new URL(API);
+    if (!post) for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const res = await fetch(url, post
+        ? { method: 'POST', redirect: 'follow', cache: 'no-store', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(params) }
+        : { redirect: 'follow', cache: 'no-store', signal: ctl.signal });
+      const text = await res.text();
+      try { return JSON.parse(text); } catch (_) { return { ok: false, error: 'bad_response' }; }
+    } catch (_) { return { ok: false, error: 'network' }; }
+    finally { clearTimeout(timer); }
+  }
+  const transient = (r) => !r.ok && (r.error === 'network' || r.error === 'busy' || r.error === 'server' || String(r.error).startsWith('bad_response'));
+  async function retrying(fn, tries = 4) {
+    let r;
+    for (let i = 0; i < tries; i++) {
+      r = await fn();
+      if (!transient(r)) return r;
+      if (i < tries - 1) await sleep(1200 * 2 ** i + Math.random() * 1200);
+    }
+    return r;
+  }
+
+  // ---------------------------------------------------------------- small helpers
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const SAFE = (u) => typeof u === 'string' && /^https:\/\/[^\s"'<>\\]+$/.test(u);
+  const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || 'Student';
+  const clip = (s, n) => { const a = Array.from(String(s || '')); return a.length > n ? a.slice(0, n - 1).join('') + '…' : a.join(''); };
+  const isCanvaEdit = (u) => { const m = String(u).trim().match(/^https:\/\/([^/?#]+)([^?#]*)/i); return !!m && /(^|\.)canva\.com$/i.test(m[1]) && /\/edit\/?$/i.test(m[2]); };
+  // The builder's own editor page only opens for its owner: the class needs the published link.
+  function editorLinkMsg(u) {
+    const host = (String(u).trim().match(/^https:\/\/([^/?#]+)/i) || [])[1] || '';
+    if (/(^|\.)lovable\.dev$/i.test(host)) return 'That is your Lovable EDITOR link, which only you can open. In Lovable click Publish (top right), then copy the link that ends in .lovable.app.';
+    if (/(^|\.)base44\.com$/i.test(host)) return 'That is your Base44 EDITOR link, which only you can open. In Base44 click Publish, then copy the link that ends in .base44.app.';
+    return '';
+  }
+  function toolFromLink(u) {
+    const host = (String(u).trim().match(/^https:\/\/([^/?#]+)/i) || [])[1] || '';
+    if (/(^|\.)canva\.(site|link|com)$/i.test(host)) return 'canva';
+    if (/(^|\.)base44\.(app|com)$/i.test(host)) return 'base44';
+    if (/(^|\.)lovable\.(app|dev)$/i.test(host)) return 'lovable';
+    return host ? 'other' : '';
+  }
+  let toastTimer = 0;
+  function toast(text, bad) {
+    const t = $('toast'); t.textContent = text; t.className = bad ? 'bad' : ''; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
+
+  const TOOLS = {
+    canva:   { name: 'Canva', icon: '🎨', tip: 'In Canva: click Share → "View-only link" → Copy. Or Share → Publish website and copy the …canva.site link. Never paste an EDIT link: anyone could change your design.' },
+    base44:  { name: 'Base44', icon: '🧩', tip: 'In Base44: click Publish, then copy your app link. It ends in .base44.app.' },
+    lovable: { name: 'Lovable', icon: '💜', tip: 'In Lovable: click Publish (top right), then copy your link. It ends in .lovable.app.' },
+    other:   { name: 'Other AI tool', icon: '✨', tip: 'Publish or share your project in the tool, then copy the https link it shows you (for example Gemini, v0, Google Sites or Scratch).' },
+  };
+  const toolOf = (t) => TOOLS[t] || TOOLS.other;
+  const CATS = [
+    { id: 'design', icon: '🎨', name: 'Best design', short: 'Design' },
+    { id: 'idea', icon: '💡', name: 'Best idea', short: 'Idea' },
+    { id: 'works', icon: '⚙️', name: 'Works best', short: 'Works' },
+  ];
+  const AWARDS = CATS.concat([{ id: 'overall', icon: '🏆', name: 'Grand prize (most votes)', short: 'Grand prize' }]);
+  const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  const NTH = { 1: '1st place', 2: '2nd place', 3: '3rd place' };
+
+  const MSG = {
+    bad_link: (r) => `That link cannot be used. Publish your project first, then copy the link the tool shows you. It must start with https:// and come from a site your teacher allows, for example ${(r.domains || ['canva.site', 'lovable.app', 'base44.app']).filter((d) => /canva|lovable|base44|google/.test(d)).slice(0, 6).join(', ')}.`,
+    edit_link: () => 'That is a Canva EDIT link: anyone who opens it could change your design! In Canva click Share → "View-only link" (or Publish website) and paste that link instead.',
+    contest_over: () => 'The contest is over and the winners are out. 🏆',
+    voting_closed: () => 'Voting is closed now.',
+    own_project: () => 'You cannot vote for your own project. 😉',
+    no_entry: () => 'That project is no longer in the contest.',
+    bad_category: () => 'That vote type is not known. Reload the page.',
+    no_seat: () => 'This browser has no computer number. Click your name on the main page first.',
+    bad_token: () => 'Your browser could not be recognised. Go back to the main page and click your name.',
+    unknown_action: () => 'The contest is not installed on the class server yet. Ask your teacher.',
+    network: () => 'No connection to the class server. Check your internet and try again.',
+    bad_response: () => 'The class server answered in an unexpected way. Tell your teacher.',
+    server: () => 'Something went wrong on the class server. Try again.',
+    busy: () => 'The server is busy. Try again in a moment.',
+  };
+  const msgFor = (r) => (MSG[r.error] || (() => 'Could not save. Please try again.'))(r);
+
+  // ---------------------------------------------------------------- state
+  let board = { stage: 'open', entries: [], voters: 0 };
+  let boardOk = false;
+  let mine = null;            // { seat, name, entry, votes, stage, suggest?, hidden }
+  let mineError = '';
+  const entryBy = (seat) => board.entries.find((e) => e.seat === seat) || null;
+
+  // ---------------------------------------------------------------- tabs
+  const TABS = ['enter', 'vote', 'stage', 'winners'];
+  let tab = '';
+  function showTab(id, remember) {
+    tab = id;
+    for (const t of TABS) {
+      const b = $('tab-' + t), on = t === id;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      $('panel-' + t).hidden = !on;
+    }
+    if (remember) { try { history.replaceState(null, '', '#' + id); } catch (_) {} }
+    if (id === 'stage') { sizeWheel(); drawWheel(); }
+    if (id === 'winners') paintWinners();
+    if (id === 'vote') paintVote();
+  }
+  for (const t of TABS) $('tab-' + t).addEventListener('click', () => showTab(t, true));
+  document.querySelector('.tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = (TABS.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length;
+    showTab(TABS[i], true); $('tab-' + TABS[i]).focus();
+  });
+
+  // ---------------------------------------------------------------- banner + trail
+  const STAGE_TEXT = {
+    open: ['🟢', 'Voting is open', 'Enter your project, then vote for your favourites. The winners stay secret.'],
+    closed: ['🎤', 'Presentation time', 'Voting is closed. You can still add or fix your project before you present.'],
+    winners: ['🏆', 'The winners are out!', 'Open the Winners tab to see who won and to get your certificate.'],
+  };
+  function paintBanner() {
+    const s = STAGE_TEXT[board.stage] || STAGE_TEXT.open;
+    $('banner').className = 'banner ' + board.stage;
+    $('bannerIc').textContent = s[0]; $('bannerTitle').textContent = s[1]; $('bannerText').textContent = s[2];
+    const now = board.stage === 'winners' ? 'win' : board.stage === 'closed' ? 'present' : (mine && mine.entry ? 'vote' : 'enter');
+    for (const li of document.querySelectorAll('#trail li')) li.classList.toggle('now', li.dataset.s === now);
+  }
+
+  // ---------------------------------------------------------------- loading
+  async function loadBoard() {
+    const r = await retrying(() => request(false, { action: 'contest' }));
+    if (!r.ok) {
+      if (!boardOk) { $('noteText').textContent = msgFor(r); $('note').hidden = false; $('bannerTitle').textContent = 'The contest could not load'; $('voteCount').textContent = ''; }
+      return false;
+    }
+    $('note').hidden = true;
+    const stageChanged = boardOk && r.stage !== board.stage;
+    board = r; boardOk = true;
+    if (stageChanged && mine) mine.stage = r.stage;
+    paintAll();
+    return true;
+  }
+  async function loadMine() {
+    if (!token) { mine = null; mineError = 'none'; paintEnter(); return; }
+    const r = await retrying(() => request(true, { action: 'contest_mine', token }));
+    if (r.ok) { mine = r; mineError = ''; }
+    else if (r.error === 'no_seat' || r.error === 'bad_token') { mine = null; mineError = r.error; }
+    else if (!mine) mineError = r.error;
+    paintEnter(); paintVote(); paintBanner(); paintCerts();
+  }
+  function paintAll() {
+    paintBanner(); paintEnter(); paintVote(); paintStage(); paintWinners();
+  }
+
+  // ---------------------------------------------------------------- ENTER
+  let chosenTool = '';
+  let toolPicked = false;      // the student clicked a tool; then the link does not change it
+  let formFilled = false;
+  function setTool(t, byHand) {
+    chosenTool = TOOLS[t] ? t : '';
+    if (byHand) toolPicked = true;
+    for (const b of document.querySelectorAll('#tools .tool')) b.setAttribute('aria-checked', String(b.dataset.tool === chosenTool));
+    $('toolTip').textContent = chosenTool ? toolOf(chosenTool).icon + ' ' + toolOf(chosenTool).tip : 'Pick your tool above to see how to get the right link.';
+  }
+  for (const b of document.querySelectorAll('#tools .tool')) b.addEventListener('click', () => setTool(b.dataset.tool, true));
+  $('tools').addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const ids = Object.keys(TOOLS), i = Math.max(0, ids.indexOf(chosenTool));
+    const n = ids[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : ids.length - 1)) % ids.length];
+    setTool(n, true); document.querySelector(`#tools .tool[data-tool="${n}"]`).focus();
+  });
+  $('url').addEventListener('input', () => {
+    const u = $('url').value.trim();
+    if (!toolPicked) { const t = toolFromLink(u); if (t) setTool(t); }
+    if (isCanvaEdit(u)) say(MSG.edit_link(), 'bad'); else if (editorLinkMsg(u)) say(editorLinkMsg(u), 'bad'); else if ($('msg').className === 'notice bad') say('');
+  });
+  $('testLink').addEventListener('click', () => {
+    const u = $('url').value.trim();
+    if (!SAFE(u)) { say('Paste your project link first. It must start with https://', 'bad'); $('url').focus(); return; }
+    if (isCanvaEdit(u)) { say(MSG.edit_link(), 'bad'); return; }
+    window.open(u, '_blank', 'noopener,noreferrer');
+  });
+  const say = (text, kind) => { const m = $('msg'); m.textContent = text; m.className = text ? (kind === 'bad' ? 'notice bad' : kind === 'ok' ? 'notice ok' : 'notice') : ''; };
+
+  function fillForm() {
+    const src = mine.entry || mine.suggest || null;
+    if (src) {
+      $('url').value = src.url || ''; $('title').value = src.title || ''; $('pitch').value = src.pitch || '';
+      $('prompt').value = src.prompt || ''; $('fix').value = src.fix || '';
+      setTool(src.tool || toolFromLink(src.url));
+      if (!mine.entry) say('We filled in the project you already shared in the class gallery. Check it, add a pitch, then press Enter the contest.');
+    }
+    formFilled = true;
+  }
+
+  function paintEnter() {
+    const gate = !mine;
+    $('gate').hidden = !gate; $('enterBox').hidden = gate;
+    if (gate) {
+      $('gateText').textContent = mineError === 'none' || !token
+        ? 'Choose your computer number on the main page, then come back here to enter the contest. You can still watch and look at the projects.'
+        : mineError === 'no_seat' || mineError === 'bad_token'
+          ? 'This browser has no computer number right now. Choose your number (or click your name) on the main page first, then come back.'
+          : 'Loading your project…';
+      return;
+    }
+    $('whoSeat').textContent = 'Computer ' + mine.seat; $('whoName').textContent = mine.name;
+    if (!formFilled) fillForm();
+    const e = mine.entry;
+    const over = board.stage === 'winners';
+    $('saveBtn').textContent = e ? '💾 Save my changes' : '🚀 Enter the contest';
+    for (const id of ['url', 'title', 'pitch', 'prompt', 'fix', 'saveBtn', 'withdrawBtn']) $(id).disabled = over;
+    $('overNote').hidden = !over;
+    $('hiddenNote').hidden = !mine.hidden;
+    $('myEntry').hidden = !e;
+    if (e) {
+      const p = $('preview'); p.textContent = ''; p.appendChild(projectCard(Object.assign({}, e, { name: mine.name }), { preview: true }));
+      paintScript(e);
+    }
+  }
+
+  function scriptLines(e) {
+    const t = toolOf(e.tool);
+    return [
+      ['🪝', 'Hook', '10 s', `Hi, I'm ${firstName(mine.name)}! Quick question for you: …?`, 'Ask a question that your project answers.'],
+      ['💡', 'The idea', '20 s', `My project is called “${e.title}”. ${e.pitch || 'It helps … to ….'}`, 'Who is it for, and what problem does it solve?'],
+      ['🖥️', 'Demo', '50 s', 'Let me show you how it works.', 'Open your project and click through the 2 or 3 best parts. Do not read, show!'],
+      ['🤖', 'How AI helped', '20 s', `I built it with ${t.name}. My best prompt was: “${e.prompt ? clip(e.prompt, 160) : '…'}”`, 'Read your prompt, then say what the AI made from it.'],
+      ['🔧', 'What went wrong', '15 s', e.fix ? `The AI got something wrong: ${clip(e.fix, 200)}` : 'The AI got something wrong when … and I fixed it by ….', 'Judges love to hear how you fixed a mistake.'],
+      ['🙏', 'Finish', '5 s', 'Next I want to add …. Thank you! Any questions?', 'Smile and wait for the applause. 👏'],
+    ];
+  }
+  function paintScript(e) {
+    const ol = $('script'); ol.textContent = '';
+    for (const [ic, label, time, say2, tip] of scriptLines(e)) {
+      const li = el('li');
+      li.append(el('strong', '', `${ic} ${label} · ${time}`), el('span', '', say2), el('small', '', tip));
+      li.children[1].dir = 'auto';
+      ol.appendChild(li);
+    }
+  }
+  $('copyScript').addEventListener('click', async () => {
+    if (!mine || !mine.entry) return;
+    const text = scriptLines(mine.entry).map(([ic, label, time, s]) => `${ic} ${label} (${time}): ${s}`).join('\n');
+    $('copyScript').textContent = (await copyText(text)) ? 'Copied ✓' : 'Select and copy';
+    setTimeout(() => { $('copyScript').textContent = '📋 Copy my pitch'; }, 2000);
+  });
+
+  $('form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!mine) return;
+    const url = $('url').value.trim();
+    if (!url) { say('Paste your project link first.', 'bad'); $('url').focus(); return; }
+    if (!/^https:\/\//i.test(url)) { say('Your link must start with https:// . Publish your project first, then copy the link the tool shows you.', 'bad'); $('url').focus(); return; }
+    if (isCanvaEdit(url)) { say(MSG.edit_link(), 'bad'); $('url').focus(); return; }
+    if (editorLinkMsg(url)) { say(editorLinkMsg(url), 'bad'); $('url').focus(); return; }
+    const first = !mine.entry;
+    $('saveBtn').disabled = true; say('Saving…');
+    const r = await retrying(() => request(true, {
+      action: 'contest_save', token, url, tool: chosenTool || toolFromLink(url) || 'other',
+      title: $('title').value.trim(), pitch: $('pitch').value.trim(), prompt: $('prompt').value.trim(), fix: $('fix').value.trim(),
+    }));
+    $('saveBtn').disabled = false;
+    if (!r.ok) { say(msgFor(r), 'bad'); return; }
+    formFilled = false;   // show what the server kept (cleaned title and texts)
+    await loadMine();
+    loadBoard();
+    say(first ? "You're in the contest! 🎉 Your 2-minute pitch is ready below." : 'Saved ✓ The class sees your changes.', 'ok');
+    if (first) { confetti(160); setTimeout(() => $('myEntry').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }), 300); }
+  });
+
+  $('withdrawBtn').addEventListener('click', async () => {
+    if (!mine || !mine.entry) return;
+    if (!confirm('Take your project out of the contest? You can enter again later.')) return;
+    $('withdrawBtn').disabled = true;
+    const r = await retrying(() => request(true, { action: 'contest_withdraw', token }));
+    $('withdrawBtn').disabled = false;
+    if (!r.ok) { toast(msgFor(r), true); return; }
+    formFilled = true;    // keep what is typed, so entering again is one click
+    await loadMine(); loadBoard();
+    say('Your project left the contest. Press Enter the contest to come back.', '');
+  });
+
+  // ---------------------------------------------------------------- timers
+  let soundOn = store.get('contestSound', true);
+  let audio = null;
+  function beep(freq, secs) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + secs);
+      o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + secs + 0.05);
+    } catch (_) {}
+  }
+  function makeTimer(digits, box, startBtn, label, sound) {
+    let total = TIMER_DEFAULT, left = total, running = false, endAt = 0, handle = 0, warned = false;
+    function show() {
+      const s = Math.max(0, Math.ceil(left - 0.001));
+      digits.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      if (box) { box.classList.toggle('warn', left > 0 && left <= 30 && total > 30); box.classList.toggle('over', left <= 0); }
+      startBtn.textContent = running ? '⏸ Pause' : left <= 0 ? '↺ Again' : left < total ? '▶ Continue' : '▶ Start';
+      if (label) label.textContent = left <= 0 ? "⏰ Time's up!" : '';
+    }
+    function tick() {
+      left = (endAt - Date.now()) / 1000;
+      if (!warned && total > 30 && left <= 30) { warned = true; if (sound) beep(660, 0.15); }
+      if (left <= 0) { left = 0; running = false; if (sound) { beep(523, 0.25); setTimeout(() => beep(392, 0.6), 280); } show(); return; }
+      show(); handle = setTimeout(tick, 200);
+    }
+    const api = {
+      start() { if (left <= 0) { left = total; warned = false; } running = true; endAt = Date.now() + left * 1000; tick(); },
+      pause() { running = false; clearTimeout(handle); left = Math.max(0, (endAt - Date.now()) / 1000); show(); },
+      toggle() { if (running) api.pause(); else api.start(); },
+      reset(sec) { clearTimeout(handle); running = false; if (sec) total = sec; left = total; warned = false; show(); },
+      get total() { return total; },
+    };
+    show();
+    return api;
+  }
+  const practice = makeTimer($('pDigits'), null, $('pStart'), null, false);
+  $('pStart').addEventListener('click', () => practice.toggle());
+  $('pReset').addEventListener('click', () => practice.reset());
+
+  // ---------------------------------------------------------------- project cards (vote + preview)
+  function projectCard(e, opts = {}) {
+    const t = toolOf(e.tool);
+    const c = el('article', 'pc');
+    c.dataset.seat = e.seat;
+    const head = el('div', 'head');
+    head.append(el('span', 'badge t-' + (TOOLS[e.tool] ? e.tool : 'other'), t.icon + ' ' + t.name), el('span', 'num', 'Computer ' + e.seat));
+    const title = el('h3', 't', e.title); title.dir = 'auto';
+    const by = el('p', 'by', 'by ' + e.name); by.dir = 'auto';
+    c.append(head, title, by);
+    if (e.pitch) { const p = el('p', 'pitch', e.pitch); p.dir = 'auto'; c.appendChild(p); }
+    for (const [label, text] of [['The prompt', e.prompt], ['What the AI got wrong and the fix', e.fix]]) {
+      if (!text) continue;
+      const d = el('details'); const p = el('p', '', text); p.dir = 'auto';
+      d.append(el('summary', '', label), p); c.appendChild(d);
+    }
+    if (SAFE(e.url)) {
+      const a = el('a', 'btn primary small open', 'Open project ↗');
+      a.href = e.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', 'Open ' + e.title + ' by ' + e.name);
+      c.appendChild(a);
+    }
+    if (opts.preview) return c;
+    if (mine && mine.seat === e.seat) { c.classList.add('me'); c.appendChild(el('p', 'mine-tag', '⭐ This is your project')); return c; }
+    const row = el('div', 'votes');
+    const canVote = !!mine && board.stage === 'open';
+    for (const cat of CATS) {
+      const on = !!mine && mine.votes && mine.votes[cat.id] === e.seat;
+      const b = el('button', 'vbtn', `${cat.icon} ${on ? 'My ' + cat.short.toLowerCase() + ' vote ✓' : cat.short}`);
+      b.type = 'button'; b.dataset.cat = cat.id;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', `${cat.name}: ${e.title} by ${e.name}`);
+      b.disabled = !canVote;
+      b.addEventListener('click', () => castVote(cat, on ? 0 : e.seat, b));
+      row.appendChild(b);
+    }
+    c.appendChild(row);
+    return c;
+  }
+
+  // ---------------------------------------------------------------- VOTE
+  let filter = 'all';
+  const seed = (() => { let s = 0; try { s = Number(sessionStorage.getItem('contestSeed')) || 0; if (!s) { s = 1 + Math.floor(Math.random() * 1e6); sessionStorage.setItem('contestSeed', String(s)); } } catch (_) { s = 7; } return s; })();
+  function mix(a, b) { let h = (Math.imul(a, 2654435761) ^ Math.imul(b, 40503)) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return h >>> 0; }
+  function inMyOrder(list) {
+    const s = (mine && mine.seat) ? mine.seat * 977 + seed : seed;   // every student sees a different order, so no project is always first
+    return list.slice().sort((a, b) => mix(s, a.seat) - mix(s, b.seat));
+  }
+  function paintFilters() {
+    const f = $('filters'); f.textContent = '';
+    const counts = { all: board.entries.length };
+    for (const e of board.entries) counts[e.tool] = (counts[e.tool] || 0) + 1;
+    for (const [id, label] of [['all', 'All'], ['canva', '🎨 Canva'], ['base44', '🧩 Base44'], ['lovable', '💜 Lovable'], ['other', '✨ Other']]) {
+      if (id !== 'all' && !counts[id]) continue;
+      const b = el('button', '', `${label} (${counts[id] || 0})`); b.type = 'button';
+      b.setAttribute('aria-pressed', String(filter === id));
+      b.addEventListener('click', () => { filter = id; paintVote(); });
+      f.appendChild(b);
+    }
+  }
+  function paintMyVotes() {
+    const box = $('myVotes'); box.textContent = '';
+    if (!mine) { box.appendChild(el('span', '', '🔑 To vote, choose your computer number (or click your name) on the main page, then come back.')); return; }
+    for (const cat of CATS) {
+      const target = entryBy(mine.votes ? mine.votes[cat.id] : 0);
+      const s = el('span', target ? 'set' : '', `${cat.icon} ${cat.name}: ${target ? clip(target.title, 28) + ' (' + firstName(target.name) + ')' : 'not used yet'}`);
+      s.dir = 'auto'; box.appendChild(s);
+    }
+    if (board.stage !== 'open') box.appendChild(el('span', '', board.stage === 'winners' ? '🏆 Voting is over.' : '🔒 Voting is closed.'));
+  }
+  function paintVote() {
+    if (!boardOk) return;
+    paintFilters(); paintMyVotes();
+    const grid = $('voteGrid'); grid.textContent = '';
+    const list = inMyOrder(board.entries.filter((e) => filter === 'all' || e.tool === filter));
+    if (!board.entries.length) grid.appendChild(el('div', 'empty', 'No projects yet. Be the first: open ✍️ Enter my project.'));
+    for (const e of list) grid.appendChild(projectCard(e));
+    $('voteCount').textContent = board.entries.length === 1 ? '1 project' : board.entries.length + ' projects';
+  }
+  let voting = false;
+  async function castVote(cat, seat, btn) {
+    if (voting || !mine) return;
+    voting = true;
+    const rect = btn.getBoundingClientRect();
+    for (const b of document.querySelectorAll('#voteGrid .vbtn')) b.disabled = true;
+    const r = await retrying(() => request(true, { action: 'contest_vote', token, category: cat.id, seat: String(seat) }));
+    voting = false;
+    if (r.ok) {
+      mine.votes[cat.id] = r.seat;
+      paintVote();
+      if (seat) {
+        toast(`${cat.icon} ${cat.name} vote saved!`);
+        confetti(40, (rect.left + rect.width / 2) / innerWidth, rect.top / innerHeight);
+      } else toast('Vote taken back.');
+      loadBoard();
+    } else {
+      toast(msgFor(r), true);
+      paintVote();
+      if (r.error === 'voting_closed' || r.error === 'no_entry') loadBoard();
+    }
+  }
+
+  // ---------------------------------------------------------------- STAGE
+  const presented = new Set(store.get('contestPresented', []));
+  let scores = store.get('contestScores', {});
+  let current = 0;
+  let spinning = false;
+  let wheelRot = 0;
+  const WHEEL_COLORS = ['#086fa9', '#7d2ae8', '#c2410c', '#be185d', '#0f766e', '#b45309', '#4338ca', '#15803d'];
+  const pool = () => board.entries.filter((e) => !presented.has(e.seat));
+  let wheelSize = 420;
+  function sizeWheel() {
+    const c = $('wheel'); const css = c.getBoundingClientRect().width || 420;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    wheelSize = css; c.width = Math.round(css * dpr); c.height = Math.round(css * dpr);
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawWheel() {
+    const c = $('wheel'), x = c.getContext('2d'), S = wheelSize, R = S / 2 - 6;
+    x.clearRect(0, 0, S, S);
+    const p = pool();
+    x.save(); x.translate(S / 2, S / 2);
+    if (!p.length) {
+      x.fillStyle = '#ffffff14'; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `700 ${Math.round(S / 18)}px system-ui, Segoe UI, Arial`;
+      x.fillText(board.entries.length ? 'Everyone presented 🎉' : 'No projects yet', 0, 6);
+      x.restore(); return;
+    }
+    const seg = (Math.PI * 2) / p.length;
+    p.forEach((e, i) => {
+      const a0 = wheelRot + i * seg;
+      x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, a0, a0 + seg); x.closePath();
+      x.fillStyle = p.length === 1 ? WHEEL_COLORS[0] : WHEEL_COLORS[i % WHEEL_COLORS.length];
+      if (p.length > 1 && i === p.length - 1 && i % WHEEL_COLORS.length === 0) x.fillStyle = WHEEL_COLORS[3];   // two neighbours never share a colour
+      x.fill(); x.strokeStyle = '#0d1b2a'; x.lineWidth = 2; x.stroke();
+      const mid = a0 + seg / 2;
+      const left = Math.cos(mid) < 0;                     // names on the left half are turned round, so none is upside down
+      x.save(); x.rotate(left ? mid + Math.PI : mid);
+      x.fillStyle = '#fff'; x.textBaseline = 'middle';
+      const fs = Math.max(11, Math.min(S / 20, (seg * R) / 2.2));
+      x.font = `700 ${Math.round(fs)}px system-ui, Segoe UI, Arial`;
+      x.direction = /[֐-ࣿ]/.test(e.name) ? 'rtl' : 'ltr';
+      x.textAlign = left === (x.direction === 'rtl') ? 'right' : 'left';
+      x.fillText(clip(firstName(e.name), 12), left ? -(R - 12) : R - 12, 0);
+      x.restore();
+    });
+    x.beginPath(); x.arc(0, 0, S / 12, 0, Math.PI * 2); x.fillStyle = '#ffd76a'; x.fill();
+    x.fillStyle = '#2b1d00'; x.font = `800 ${Math.round(S / 22)}px system-ui, Segoe UI, Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🎤', 0, 1);
+    x.restore();
+  }
+  window.addEventListener('resize', () => { if (tab === 'stage' && !spinning) { sizeWheel(); drawWheel(); } });
+  $('spinBtn').addEventListener('click', () => {
+    if (spinning) return;
+    const p = pool();
+    if (!p.length) { $('wheelNote').textContent = board.entries.length ? 'Everyone has presented! 🎉 Use "Start the line-up again" to spin again.' : 'No projects yet. Students enter them on the ✍️ Enter tab.'; return; }
+    const i = Math.floor(Math.random() * p.length);
+    const seg = (Math.PI * 2) / p.length;
+    const target = -Math.PI / 2 - (i + 0.5) * seg + (Math.random() - 0.5) * seg * 0.6;   // the chosen slice stops under the pointer
+    const turns = FAST || REDUCED ? 1 : 5 + Math.floor(Math.random() * 3);
+    let end = target; while (end < wheelRot + turns * Math.PI * 2) end += Math.PI * 2;
+    const start = wheelRot, dur = FAST || REDUCED ? 120 : 4200, t0 = performance.now();
+    spinning = true; $('spinBtn').disabled = true; $('wheelNote').textContent = 'Spinning… 🥁';
+    let lastSeg = -1;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      wheelRot = start + (end - start) * (1 - Math.pow(1 - k, 4));
+      const under = Math.floor((((-Math.PI / 2 - wheelRot) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / seg);
+      if (under !== lastSeg) { lastSeg = under; if (!FAST && k < 0.97) beep(1200, 0.02); }
+      drawWheel();
+      if (k < 1) { requestAnimationFrame(step); return; }
+      wheelRot = end % (Math.PI * 2);
+      spinning = false; $('spinBtn').disabled = false;
+      const e = p[i];
+      $('wheelNote').textContent = `🎉 Next on stage: ${e.name}!`;
+      beep(880, 0.3);
+      confetti(90, 0.5, 0.2);
+      setCurrent(e.seat);
+    };
+    requestAnimationFrame(step);
+  });
+
+  const CRITERIA = [['idea', '💡 Idea'], ['design', '🎨 Design'], ['works', '⚙️ It works'], ['present', '🎤 Presentation'], ['prompt', '🤖 AI prompting']];
+  function paintCrits() {
+    const box = $('crits'); box.textContent = '';
+    const s = scores[current] || {};
+    for (const [id, label] of CRITERIA) {
+      const row = el('div', 'crit'); row.appendChild(el('span', '', label));
+      const stars = el('span', 'stars'); stars.setAttribute('role', 'group'); stars.setAttribute('aria-label', label);
+      for (let n = 1; n <= 5; n++) {
+        const b = el('button', '', '★'); b.type = 'button';
+        b.setAttribute('aria-pressed', String((s[id] || 0) >= n)); b.setAttribute('aria-label', `${label}: ${n} of 5`);
+        b.addEventListener('click', () => {
+          scores[current] = Object.assign({}, scores[current] || {}, { [id]: s[id] === n ? 0 : n });
+          store.set('contestScores', scores); paintCrits(); paintScoreTable();
+        });
+        stars.appendChild(b);
+      }
+      row.appendChild(stars); box.appendChild(row);
+    }
+  }
+  const stageTimer = makeTimer($('tDigits'), $('timer'), $('tStart'), $('tLabel'), true);
+  $('tStart').addEventListener('click', () => { stageTimer.toggle(); });
+  $('tReset').addEventListener('click', () => stageTimer.reset());
+  function paintLens() { for (const b of document.querySelectorAll('#lens button')) b.setAttribute('aria-pressed', String(Number(b.dataset.sec) === stageTimer.total)); }
+  for (const b of document.querySelectorAll('#lens button')) b.addEventListener('click', () => { stageTimer.reset(Number(b.dataset.sec)); paintLens(); });
+  paintLens();
+
+  function setCurrent(seat) {
+    current = seat;
+    stageTimer.reset();
+    paintSpot(); paintLineup();
+  }
+  function paintSpot() {
+    const e = entryBy(current);
+    $('spotEmpty').hidden = !!e; $('spotCard').hidden = !e;
+    if (!e) return;
+    const t = toolOf(e.tool);
+    $('spotTool').className = 'badge t-' + (TOOLS[e.tool] ? e.tool : 'other'); $('spotTool').textContent = t.icon + ' ' + t.name;
+    $('spotSeat').textContent = 'Computer ' + e.seat;
+    $('spotTitle').textContent = e.title;
+    $('spotBy').textContent = 'by ' + e.name;
+    if (presented.has(e.seat)) $('spotBy').appendChild(el('span', 'done-tag', 'Presented ✓'));
+    $('spotPitch').textContent = e.pitch || '';
+    if (SAFE(e.url)) { $('spotOpen').href = e.url; $('spotOpen').hidden = false; } else $('spotOpen').hidden = true;
+    $('doneBtn').textContent = presented.has(e.seat) ? '👏 Applause again' : '👏 Done! Applause';
+    paintCrits();
+  }
+  function paintLineup() {
+    const box = $('lineup'); box.textContent = '';
+    if (!board.entries.length) box.appendChild(el('span', 'sub', 'No projects yet.'));
+    for (const e of board.entries) {
+      const b = el('button', presented.has(e.seat) ? 'done' : '', (presented.has(e.seat) ? '✓ ' : '') + firstName(e.name) + ' · ' + clip(e.title, 22));
+      b.type = 'button'; b.dir = 'auto';
+      if (e.seat === current) b.classList.add('now');
+      b.addEventListener('click', () => setCurrent(e.seat));
+      box.appendChild(b);
+    }
+    const done = board.entries.filter((e) => presented.has(e.seat)).length;
+    $('progress').textContent = `${done} of ${board.entries.length} presented`;
+  }
+  $('doneBtn').addEventListener('click', () => {
+    if (!current) return;
+    stageTimer.pause();
+    presented.add(current); store.set('contestPresented', Array.from(presented));
+    confetti(220); beep(784, 0.2); setTimeout(() => beep(1047, 0.35), 180);
+    paintSpot(); paintLineup(); if (!spinning) drawWheel();
+    $('wheelNote').textContent = pool().length ? 'Spin again for the next presenter! 🎡' : 'Everyone has presented! 🎉';
+  });
+  $('soundBtn').addEventListener('click', () => {
+    soundOn = !soundOn; store.set('contestSound', soundOn);
+    $('soundBtn').setAttribute('aria-pressed', String(soundOn)); $('soundBtn').textContent = soundOn ? '🔔 Sound on' : '🔕 Sound off';
+  });
+  $('soundBtn').setAttribute('aria-pressed', String(soundOn)); $('soundBtn').textContent = soundOn ? '🔔 Sound on' : '🔕 Sound off';
+  $('fullBtn').addEventListener('click', () => {
+    const p = $('panel-stage');
+    try { if (document.fullscreenElement) document.exitFullscreen(); else p.requestFullscreen(); } catch (_) {}
+  });
+  document.addEventListener('fullscreenchange', () => { $('fullBtn').textContent = document.fullscreenElement ? '✕ Exit full screen' : '⛶ Full screen'; setTimeout(() => { sizeWheel(); drawWheel(); }, 60); });
+  $('resetStage').addEventListener('click', () => {
+    if (!confirm('Start the line-up again? Everyone goes back on the wheel. Your scores stay.')) return;
+    presented.clear(); store.set('contestPresented', []); current = 0;
+    paintSpot(); paintLineup(); drawWheel(); $('wheelNote').textContent = '';
+  });
+  function paintScoreTable() {
+    const t = $('scoreTable'); t.textContent = '';
+    const head = el('tr'); for (const h of ['Computer', 'Student', 'Project'].concat(CRITERIA.map((c) => c[1])).concat(['Total'])) head.appendChild(el('th', '', h));
+    t.appendChild(head);
+    for (const e of board.entries) {
+      const s = scores[e.seat] || {};
+      const tr = el('tr');
+      const total = CRITERIA.reduce((n, [id]) => n + (s[id] || 0), 0);
+      for (const v of [e.seat, e.name, e.title].concat(CRITERIA.map(([id]) => s[id] || '–')).concat([total || '–'])) { const td = el('td', '', String(v)); td.dir = 'auto'; tr.appendChild(td); }
+      t.appendChild(tr);
+    }
+  }
+  $('csvBtn').addEventListener('click', () => {
+    const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const rows = [['Computer', 'Student', 'Project', 'Tool', 'Link'].concat(CRITERIA.map((c) => c[1].replace(/^\S+\s/, ''))).concat(['Total', 'Presented'])];
+    for (const e of board.entries) {
+      const s = scores[e.seat] || {};
+      rows.push([e.seat, e.name, e.title, toolOf(e.tool).name, e.url].concat(CRITERIA.map(([id]) => s[id] || '')).concat([CRITERIA.reduce((n, [id]) => n + (s[id] || 0), 0), presented.has(e.seat) ? 'yes' : 'no']));
+    }
+    const blob = new Blob(['﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'contest-scores.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  function paintStage() {
+    paintLineup(); paintScoreTable();
+    if (current) paintSpot();
+    if (tab === 'stage' && !spinning) drawWheel();
+  }
+
+  // ---------------------------------------------------------------- WINNERS
+  function placesOf(list) {     // equal votes share a place: 3, 3, 1 -> 1st, 1st, 3rd
+    const out = [];
+    list.forEach((x, i) => { out.push(i > 0 && x.votes === list[i - 1].votes ? out[i - 1] : i + 1); });
+    return out;
+  }
+  function awardsFor(seat) {
+    if (board.stage !== 'winners' || !board.results) return [];
+    const out = [];
+    for (const a of AWARDS) {
+      const list = board.results[a.id] || [];
+      const pl = placesOf(list);
+      const i = list.findIndex((x) => x.seat === seat);
+      if (i >= 0) out.push({ medal: MEDAL[pl[i]] || '🏅', text: `${a.short} · ${NTH[pl[i]] || pl[i] + 'th place'}`, place: pl[i] });
+    }
+    return out;
+  }
+  let revealed = 0;
+  let revealing = false;
+  function paintRevealBtn() {
+    const b = $('revealBtn');
+    if (revealed >= AWARDS.length) { b.textContent = 'All awards revealed 🎉'; b.disabled = true; $('allBtn').hidden = true; return; }
+    const a = AWARDS[revealed];
+    b.disabled = revealing; $('allBtn').hidden = false;
+    b.textContent = `🥁 Reveal: ${a.icon} ${a.id === 'overall' ? 'the Grand prize' : a.name}`;
+  }
+  function podiumFor(a, animate) {
+    const pod = $('podium'); pod.textContent = '';
+    const list = (board.results && board.results[a.id]) || [];
+    if (!list.length) { pod.appendChild(el('div', 'nov', 'No votes for this award.')); return Promise.resolve(); }
+    const pl = placesOf(list);
+    const slots = [1, 0, 2].filter((i) => i < list.length);           // 2nd, 1st, 3rd from left to right
+    const nodes = {};
+    for (const i of slots) {
+      const x = list[i], e = entryBy(x.seat) || { name: 'Computer ' + x.seat, title: '' };
+      const p = el('div', 'place p' + Math.min(3, pl[i]));
+      const w = el('div', 'who2', e.name); w.dir = 'auto';
+      const pr = el('div', 'proj', e.title); pr.dir = 'auto';
+      p.append(w, pr, el('div', 'vt', x.votes === 1 ? '1 vote' : x.votes + ' votes'), el('div', 'block', MEDAL[pl[i]] || '🏅'));
+      pod.appendChild(p); nodes[i] = p;
+    }
+    if (!animate) { for (const i of slots) nodes[i].classList.add('show'); return Promise.resolve(); }
+    const gap = FAST || REDUCED ? 20 : 900;
+    return (async () => {
+      for (const i of [2, 1, 0]) { if (!nodes[i]) continue; await sleep(gap); nodes[i].classList.add('show'); beep(i === 0 ? 1047 : 660, 0.18); }
+      confetti(260, 0.5, 0.35);
+    })();
+  }
+  function addAwardCard(a) {
+    const list = (board.results && board.results[a.id]) || [];
+    const pl = placesOf(list);
+    const card = el('div', 'award'); card.appendChild(el('h3', '', `${a.icon} ${a.name}`));
+    const ol = el('ol');
+    if (!list.length) ol.appendChild(el('li', '', 'No votes'));
+    list.forEach((x, i) => { const e = entryBy(x.seat); const li = el('li', '', `${MEDAL[pl[i]] || '🏅'} ${e ? e.name + ' · ' + clip(e.title, 30) : 'Computer ' + x.seat} (${x.votes})`); li.dir = 'auto'; ol.appendChild(li); });
+    card.appendChild(ol); $('awards').appendChild(card);
+  }
+  $('revealBtn').addEventListener('click', async () => {
+    if (revealing || revealed >= AWARDS.length || !board.results) return;
+    revealing = true; paintRevealBtn();
+    const a = AWARDS[revealed];
+    $('awardTitle').textContent = `${a.icon} ${a.name}`; $('awardSub').textContent = 'And the winner is…';
+    $('podium').textContent = ''; $('drum').hidden = false;
+    for (const n of ['3', '2', '1']) { $('drumCount').textContent = n; beep(220, 0.08); await sleep(FAST || REDUCED ? 30 : 750); }
+    $('drum').hidden = true; $('awardSub').textContent = '';
+    await podiumFor(a, true);
+    addAwardCard(a);
+    revealed++; revealing = false; paintRevealBtn(); paintCerts();
+  });
+  $('allBtn').addEventListener('click', () => {
+    if (!board.results || revealing) return;
+    $('awards').textContent = '';
+    for (const a of AWARDS) addAwardCard(a);
+    const last = AWARDS[AWARDS.length - 1];
+    $('awardTitle').textContent = `${last.icon} ${last.name}`; $('awardSub').textContent = '';
+    podiumFor(last, false);
+    revealed = AWARDS.length; paintRevealBtn(); confetti(200); paintCerts();
+  });
+  function paintWinners() {
+    const w = board.stage === 'winners' && !!board.results;
+    $('secret').hidden = w; $('ceremony').hidden = !w;
+    $('voterCount').textContent = board.voters === 1 ? '1 student has voted so far.' : `${board.voters || 0} students have voted so far.`;
+    if (!w) { revealed = 0; $('awards').textContent = ''; $('podium').textContent = ''; $('awardTitle').textContent = '🏆 And the winners are…'; $('awardSub').textContent = 'Click the button to reveal each award.'; }
+    paintRevealBtn(); paintCerts();
+  }
+  function paintCerts() {
+    const box = $('certs'); box.textContent = '';
+    if (!board.entries.length) { box.appendChild(el('span', 'sub', 'Certificates appear here once projects are entered.')); return; }
+    const list = board.entries.slice();
+    if (mine && mine.entry) list.sort((a, b) => (b.seat === mine.seat) - (a.seat === mine.seat));
+    for (const e of list) {
+      const own = mine && mine.seat === e.seat;
+      const medals = awardsFor(e.seat).map((x) => x.medal).join('');
+      const b = el('button', 'btn small' + (own ? ' primary' : ''), (own ? '🎓 My certificate' : '🎓 ' + firstName(e.name)) + (medals ? ' ' + medals : ''));
+      b.type = 'button'; b.dir = 'auto';
+      b.addEventListener('click', () => certificate(e));
+      box.appendChild(b);
+    }
+  }
+
+  // ---------------------------------------------------------------- certificate (drawn in the browser, saved as a PNG)
+  function certificate(e) {
+    const c = $('certCanvas'), x = c.getContext('2d');
+    const W = 1600, H = 1130, F = '"Segoe UI", system-ui, Tahoma, Arial, sans-serif';
+    const dirOf = (s) => (/[֐-ࣿ]/.test(s) ? 'rtl' : 'ltr');
+    const line = (text, y, font, color) => { x.font = font; x.fillStyle = color; x.direction = dirOf(text); x.textAlign = 'center'; x.fillText(text, W / 2, y); };
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#f3f0ff');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#086fa9'; x.lineWidth = 22; x.strokeRect(30, 30, W - 60, H - 60);
+    x.strokeStyle = '#d4a017'; x.lineWidth = 5; x.strokeRect(70, 70, W - 140, H - 140);
+    const awards = awardsFor(e.seat);
+    line(awards.length ? '🏆' : '🎤', 205, '110px ' + F, '#000');
+    line(awards.length ? 'Certificate of Achievement' : 'Certificate of Presentation', 300, 'bold 68px ' + F, '#0b3d63');
+    line('AI Project Contest', 362, '600 36px ' + F, '#6d28d9');
+    line('This certificate is proudly given to', 450, '32px ' + F, '#566575');
+    line(clip(e.name, 30), 550, 'bold 92px ' + F, '#152432');
+    line('for presenting the project', 625, '32px ' + F, '#566575');
+    line('“' + clip(e.title, 48) + '”', 700, 'bold 52px ' + F, '#086fa9');
+    line('made with ' + toolOf(e.tool).name, 755, '30px ' + F, '#566575');
+    if (awards.length) awards.slice(0, 3).forEach((a, i) => line(a.medal + ' ' + a.text, 845 + i * 58, 'bold 40px ' + F, '#8a6500'));
+    else line('⭐ Proud presenter ⭐', 860, 'bold 42px ' + F, '#8a6500');
+    line(new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) + '   ·   AI Classroom', 1030, '26px ' + F, '#566575');
+    c.hidden = false;
+    c.toBlob((blob) => {
+      if (!blob) { $('certMsg').textContent = 'Saving did not work. Right-click the certificate and save the picture.'; return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'certificate-computer-' + e.seat + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('certMsg').textContent = `🎉 Saved as certificate-computer-${e.seat}.png in your Downloads folder.`;
+    }, 'image/png');
+  }
+
+  // ---------------------------------------------------------------- confetti
+  const COLORS = ['#ffd76a', '#086fa9', '#7d2ae8', '#be185d', '#22c55e', '#f97316', '#38bdf8'];
+  let parts = [];
+  let fxRunning = false;
+  function confetti(n = 120, ox = 0.5, oy = 0.3) {
+    if (REDUCED) return;
+    const c = $('fx'); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!fxRunning) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
+      parts.push({ x: ox * innerWidth, y: oy * innerHeight, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, c: COLORS[i % COLORS.length], life: 0 });
+    }
+    if (fxRunning) return;
+    fxRunning = true;
+    const x = c.getContext('2d');
+    const step = () => {
+      x.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter((p) => p.life < 170 && p.y < innerHeight + 40);
+      for (const p of parts) {
+        p.life++; p.vy += 0.25; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      }
+      if (parts.length) requestAnimationFrame(step); else { fxRunning = false; x.clearRect(0, 0, innerWidth, innerHeight); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---------------------------------------------------------------- start
+  setTool('');
+  const wanted = location.hash.replace('#', '');
+  showTab(TABS.includes(wanted) ? wanted : 'enter', false);
+  if (!configured) {
+    $('noteText').textContent = 'This page is not connected to the class server yet.'; $('note').hidden = false;
+    $('bannerTitle').textContent = 'Not connected';
+    return;
+  }
+  (async () => {
+    await Promise.all([loadBoard(), loadMine()]);
+    if (!TABS.includes(wanted)) {
+      if (board.stage === 'winners') showTab('winners', false);
+      else if (mine && mine.entry) showTab(board.stage === 'open' ? 'vote' : 'enter', false);
+      else if (!mine && board.entries.length) showTab('vote', false);
+    }
+  })();
+  setInterval(() => { if (!document.hidden && !spinning && !revealing) loadBoard(); }, 20000);
+})();
+</script>
+</body>
+</html>

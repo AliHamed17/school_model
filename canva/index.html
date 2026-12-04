@@ -98,6 +98,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
       <a class="btn" id="navNext" href="#">🚀 Take my design further</a>
       <a class="btn" id="navGallery" href="#">Class gallery</a>
       <a class="btn" id="navExcel" href="#">📊 Excel mission</a>
+      <a class="btn" id="navContest" href="#">🏆 Project contest</a>
     </nav>
     <div class="make" role="group" aria-labelledby="makeLbl">
       <div class="lbl" id="makeLbl">🧰 Make something with AI. Click one:</div>
@@ -204,6 +205,7 @@ dialog label.check input{width:auto;padding:0;font-size:inherit}
   $('navGallery').href = ROOT + 'gallery/';
   $('createBtn').href = ROOT + 'create/';
   $('navExcel').href = ROOT + 'excel/';
+  $('navContest').href = ROOT + 'contest/';
   for (const a of document.querySelectorAll('#makeChips a')) a.href = ROOT + 'create/#' + a.dataset.id;
   const configured =
     /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec$/.test(API) ||

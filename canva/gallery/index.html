@@ -47,7 +47,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
     <div class="eyebrow">AI &amp; Machine Learning · Classroom Activity</div>
     <h1>Class gallery</h1>
     <p class="lead">Websites, apps and games our class built with AI. Click one to open it. You can also learn from the prompts students shared.</p>
-    <nav class="top"><a class="btn" id="navMain" href="#">← My Canva design</a><a class="btn primary" id="navStudio" href="#">Build my website</a><a class="btn" id="navCreate" href="#">🧰 Make with AI</a></nav>
+    <nav class="top"><a class="btn" id="navMain" href="#">← My Canva design</a><a class="btn primary" id="navStudio" href="#">Build my website</a><a class="btn" id="navCreate" href="#">🧰 Make with AI</a><a class="btn" id="navContest" href="#">🏆 Project contest</a></nav>
   </header>
 
   <div id="note" class="notice" hidden><p id="noteText"></p></div>
@@ -71,6 +71,7 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;text-align:center}
   $('navMain').href = ROOT;
   $('navStudio').href = ROOT + 'studio/';
   $('navCreate').href = ROOT + 'create/';
+  $('navContest').href = ROOT + 'contest/';
 
   async function get(params) {
     const url = new URL(API);
